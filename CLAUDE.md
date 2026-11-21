@@ -174,6 +174,12 @@ machines, don't hardcode them here). The rules that matter most:
   Join related points with "and", "which" or "so". Headings and labels can be
   short. Load the `my-writing-style` skill, and read its full profile, before
   writing any copy in his name; `plain-english-ai` covers explainer content.
+- **The site speaks as QuantAI, never "I"** (Dave, 21 Nov 2026: first person
+  reads as amateur and one-man-band). Use "we", "QuantAI" or "the audit" on
+  every page, the check, the privacy policy and How it works. Dave's name
+  appears in the founder bio only. Respondent-voice text in the check
+  ("Just me", "Send my answers", the consent words) stays as it is. Emails
+  and the report, signed by Dave personally, haven't been changed.
 - Contractions always. British/Australian spelling. Sentence case, not Title
   Case. No Australian idiom (Dave is a Londoner).
 - Viridian is the single accent colour, used sparingly. Ink/paper/slate do most
