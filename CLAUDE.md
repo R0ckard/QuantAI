@@ -55,7 +55,8 @@ tools/                  Dave's local report pipeline (pull/draft/render/send), n
 01_.../05_...           five demonstration projects, not client work. Off the
                         homepage, still live at their URLs. Raw material for
                         the Phase 2 sector pages
-how-i-work/             one-pager (HTML and a PDF exported from it by hand)
+how-it-works/           one-pager (HTML, and a PDF printed from it with headless
+                        Chrome). how-i-work/ only redirects there
 docs/handoff.md         current status, rewritten each session
 docs/SURVEY.md          Phase 0 survey, 10 Oct 2026. A dated record: don't
                         update it, supersede it

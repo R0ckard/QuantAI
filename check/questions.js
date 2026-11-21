@@ -27,7 +27,7 @@ export const QUESTIONS = [
   { id: '1.3', section: 1, type: 'text', label: 'Your role', autocomplete: 'organization-title' },
   { id: '1.4', section: 1, type: 'email', label: 'Your email', autocomplete: 'email' },
   { id: '1.5', section: 1, type: 'phone', label: 'Your phone', optional: true, autocomplete: 'tel',
-    helper: 'Only used if you ask me to ring you.' },
+    helper: 'Only used if you ask for a call.' },
   { id: '1.6', section: 1, type: 'single', label: 'What does the business do?', options: [
     ['ACC', 'Accounting or bookkeeping'], ['ADV', 'Financial advice'], ['LEG', 'Legal'],
     ['REC', 'Recruitment or staffing'], ['ENG', 'Engineering or technical consulting'],

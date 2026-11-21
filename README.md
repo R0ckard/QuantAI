@@ -1,10 +1,10 @@
 # QuantAI, AI Operations Demonstration Projects
 
-I'm Dave Richardson. QuantAI helps professional services firms redesign how their work actually gets done with AI: less admin, more consistent quality, and teams who genuinely use the tools, with a qualified human kept in charge of the decisions that matter.
+QuantAI, founded by Dave Richardson, helps businesses redesign how their work actually gets done with AI: less admin, more consistent quality, and teams who genuinely use the tools, with a qualified human kept in charge of the decisions that matter.
 
 This repository holds five worked demonstration projects. Each one takes a realistic brief for a firm in a different sector and builds the whole thing end to end: the strategy, the working prototypes (Claude Projects, prompt libraries, live dashboards), the diagrams, a before and after benefits model, editable SOPs, and a walkthrough. They are built around representative client scenarios to show the method and the standard of the work, so the figures are modelled estimates under stated assumptions, not measured client outcomes.
 
-**How I work:** it starts with a free 15-minute call, then an audit: interviews, a written report and a debrief. If a client wants me to build what the audit recommends, we agree the scope and price in writing, I build it on the tools they already pay for, train the people who'll use it, and check the hours against the audit's figures a month or so in. There's a short page on this at [quantai.com.au](https://quantai.com.au/how-i-work/QuantAI_How_I_Work.html).
+**How it works:** it starts with a free 15-minute call, then an audit: interviews, a written report and a debrief. If a client wants QuantAI to build what the audit recommends, the scope and price are agreed in writing, it's built on the tools they already pay for, the people who'll use it are trained, and the hours are checked against the audit's figures a month or so in. There's a short page on this at [quantai.com.au/how-it-works](https://quantai.com.au/how-it-works/).
 
 > A quick note on the files: the case studies, dashboards and walkthroughs are HTML, built to open in a browser. GitHub shows them as source, so to see them rendered, download the repo (or a single file) and open it locally.
 
@@ -60,7 +60,7 @@ Every project folder follows the same shape: `docs/` for the strategy and design
 
 ## An honest note
 
-These are demonstration projects built around representative client scenarios, not paid client engagements. They are here to show how I work and the standard I hold. Every figure is a modelled estimate under the assumptions stated inside each project, and the sector-specific governance line (human review, no regulated advice from AI, professional accountability kept human) is real and deliberate in every one.
+These are demonstration projects built around representative client scenarios, not paid client engagements. They're here to show how QuantAI works and the standard it holds. Every figure is a modelled estimate under the assumptions stated inside each project, and the sector-specific governance line (human review, no regulated advice from AI, professional accountability kept human) is real and deliberate in every one.
 
 ## Get in touch
 

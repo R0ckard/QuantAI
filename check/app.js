@@ -177,7 +177,7 @@ function renderContact(root) {
     </div>`;
   }).join('');
   root.innerHTML = `${sectionBanner(sec)}
-    <h1>First, who am I writing this for?</h1>
+    <h1>First, who's this report for?</h1>
     <form id="contact" novalidate>${fields}
       <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><button type="submit" class="btn primary">Next</button></div>
     </form>`;
@@ -194,7 +194,7 @@ function renderContact(root) {
       wrap.classList.toggle('invalid', !valid);
       const err = wrap.querySelector('.err-inline');
       err.hidden = valid;
-      err.textContent = valid ? '' : (q.type === 'email' ? 'That doesn\'t look like an email address.' : 'I need this one.');
+      err.textContent = valid ? '' : (q.type === 'email' ? 'That doesn\'t look like an email address.' : 'This one's needed.');
       if (!valid) ok = false;
     }
     if (ok) { state.answers['1.5'] = state.answers['1.5'] || ''; go(state.screen + 1); } else form.querySelector('.invalid input')?.focus();
@@ -215,7 +215,7 @@ function renderQuestion(root, q) {
       return `<li><button type="button" class="opt${multi ? ' multi' : ''}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${checked}" data-code="${esc(o[0])}"><span class="key">${i + 1 <= 9 ? i + 1 : ''}</span><span class="box"></span><span class="txt">${esc(o[1])}</span></button></li>`;
     }).join('') + '</ul>' + (multi ? '<p class="helper" style="margin-top:10px">Tick everything that applies.</p>' : '');
   } else if (q.type === 'long') {
-    body = `<div class="field"><textarea id="ta" name="${q.id}" maxlength="2000" placeholder="A sentence or two is plenty.">${esc(state.answers[q.id] || '')}</textarea><p class="err-inline" hidden>I need a few words here, it's the most useful part of the report.</p></div>`;
+    body = `<div class="field"><textarea id="ta" name="${q.id}" maxlength="2000" placeholder="A sentence or two is plenty.">${esc(state.answers[q.id] || '')}</textarea><p class="err-inline" hidden>A few words are needed here, it's the most useful part of the report.</p></div>`;
   }
   root.innerHTML = `${showBanner ? sectionBanner(sec) : `<p class="kick">${esc(sec.name)}</p>`}
     <h1>${esc(q.label)}</h1>
@@ -326,7 +326,7 @@ let turnstileToken = '';
 function renderSubmit(root) {
   const missing = QUESTIONS.filter(q => !isValidAnswer(q, state.answers[q.id]));
   if (missing.length) {
-    root.innerHTML = `<p class="kick">Nearly there</p><h1>A couple are missing.</h1><p class="lead">I can't build the number without these, so I've kept your place.</p>
+    root.innerHTML = `<p class="kick">Nearly there</p><h1>A couple are missing.</h1><p class="lead">The number can't be built without these, so your place has been kept.</p>
       <ul class="options">${missing.map(q => `<li><button type="button" class="opt" data-go="${q.id}"><span class="txt">${esc(q.id)} · ${esc(q.label)}</span></button></li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><span></span></div>`;
     root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -421,9 +421,9 @@ function renderResults(root) {
   root.innerHTML = `<p class="kick">Your number${name ? ', ' + esc(name) : ''}</p>
     <h1>What the repeat work is costing ${esc(state.answers['1.2'] || 'the firm')}.</h1>
     ${e ? `<div class="figure"><p class="label">Recoverable, a year</p><p class="big">${formatAUD(e.recoverableLow)} to ${formatAUD(e.recoverableHigh)}</p><p class="sub">Said in hours, that's ${e.hoursLow} to ${e.hoursHigh} a year.</p></div>
-    <p class="line">The part carrying most of it is <b>${esc(e.gapLabel.toLowerCase())}</b>.</p>` : '<p class="line">I couldn\'t build the number from what came through, so I\'ll work it out by hand for the written version.</p>'}
-    ${failed ? `<div class="error"><p><b>One snag.</b> Your answers didn't reach Dave, so nothing's on its way yet. Easiest fix: the button below opens an email with your answers already in it. Hit send and he's got them.</p><p><a class="btn primary" href="${mail}">Email my answers to Dave</a></p><p>Or write to <a href="mailto:${CONFIG.CONTACT_EMAIL}">${CONFIG.CONTACT_EMAIL}</a> and he'll sort it.</p></div>`
-      : stub ? `<div class="panel"><p><b>One more tap.</b> The button below opens an email with your answers already in it. Hit send and they're with Dave.</p><p><a class="btn primary" href="${mail}">Email my answers to Dave</a></p></div>`
+    <p class="line">The part carrying most of it is <b>${esc(e.gapLabel.toLowerCase())}</b>.</p>` : '<p class="line">The number couldn\'t be built from what came through, so it\'ll be worked out properly for the written version.</p>'}
+    ${failed ? `<div class="error"><p><b>One snag.</b> Your answers didn't reach us, so nothing's on its way yet. Easiest fix: the button below opens an email with your answers already in it. Hit send and we've got them.</p><p><a class="btn primary" href="${mail}">Email my answers</a></p><p>Or write to <a href="mailto:${CONFIG.CONTACT_EMAIL}">${CONFIG.CONTACT_EMAIL}</a> and he'll sort it.</p></div>`
+      : stub ? `<div class="panel"><p><b>One more tap.</b> The button below opens an email with your answers already in it. Hit send and they're with us.</p><p><a class="btn primary" href="${mail}">Email my answers</a></p></div>`
       : `<div class="panel"><p><b>The written version is on its way.</b> Dave goes through the answers and checks the report himself before it goes anywhere, so give him two business days rather than two minutes. It comes from ${CONFIG.CONTACT_EMAIL} with a PDF attached.</p><p>If anything's changed since you filled it in, reply to the confirmation email and it'll reach him.</p></div>`}
     <p class="meta">This is an estimate built from the bands you picked, using conservative midpoints, and it's deliberately shown as a range. It tells you the scale. The written version says where the figure comes from and what it doesn't cover.</p>
     <p class="meta"><a href="/">Back to quantai.com.au</a> · <a href="#" id="again">Start again</a></p>`;
