@@ -46,7 +46,7 @@ for (const [slug, m] of Object.entries(MOCKUPS)) {
   test(`${slug}: labelled, linked to the check with its sector, and readable by search`, () => {
     // Labelled once, plainly, straight under the mock-up's heading (conversion brief, 28 Oct 2026),
     // and its money is followed by the call to action.
-    assert.ok(html.includes('<div class="kick">A mock-up audit</div>'));
+    assert.ok(html.includes('<div class="kick">An example audit</div>'));
     assert.ok(/<\/h3>\n\s*<p class="label">Example (NFP )?scenario<\/p>/.test(html));
     // Never "fictional" or "made-up" (Dave, 27 Oct and 1 Nov 2026): the label says it once.
     assert.ok(!/fictional|made-up/i.test(html));
@@ -58,7 +58,9 @@ for (const [slug, m] of Object.entries(MOCKUPS)) {
     assert.ok(!/href="\/check\/[^"]*utm_/.test(html));
     assert.ok(html.includes(`<link rel="canonical" href="https://quantai.com.au/ai-consulting/${slug}/">`));
     assert.ok(html.includes('G-VQC3NV1XM8'));
-    assert.ok(html.includes('data-founding="line"'));
+    // The three fixed tiers, and no founding offer anywhere (pricing update, 21 Nov 2026).
+    for (const p of ['$2,000', '$5,000', '$10,000']) assert.ok(html.includes(p), p);
+    assert.ok(!/founding|\$1,500/i.test(html));
     const questions = (html.match(/<details><summary>/g) || []).length;
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema['@type'], 'FAQPage');

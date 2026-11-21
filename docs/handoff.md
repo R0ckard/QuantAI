@@ -23,6 +23,17 @@ in this repo.** It is a module in the GTM engine at
 
 ## What's done
 
+- **Copy rewrite and tiered pricing (21 Nov 2026, branch `copy-rewrite-and-tiered-pricing`, not pushed):**
+  Dave's copy workbook (`~/Downloads/QuantAI_Website_Copy_Editing_Workbook.docx`) applied to the
+  homepage, and the same direction (sell the benefit, less detail, less "me doing everything")
+  carried through the sector pages, the shared blocks, the check landing page and How I work.
+  The founding offer is gone everywhere on the site and from report page 3, replaced by the
+  three fixed tiers. `assets/founding.js` is archived in `docs/archive/`, and the Christmas
+  cut-off now runs from `assets/until.js`. The How I work PDF was exported by hand and is now
+  out of date. Still to do outside this repo: the GTM engine's founding counter endpoint and
+  `deals.tier` values, the sales docs in `~/Documents/QuantAI/Consulting/GTM/`, `emails.md`,
+  and any queued cold templates (Dave sees the diff first).
+
 - **Site menu (10 Nov, on `claude/cool-newton-j019c8`, merged 10 Nov; the 11 Nov follow-up is on the same branch name):** Dave found on his phone that the sector pages couldn't
   be reached from the menu, that a phone held upright showed almost no menu,
   and that the logo ran into the links on a phone held sideways. The homepage

@@ -40,8 +40,9 @@ test('the number on their screen is the number in the report, same model both wa
   assert.ok(html.includes('<td class="num">30</td>'));
   assert.ok(html.includes('<td class="num">$75</td>'));
   assert.equal(/{{/.test(html), false);
-  assert.ok(html.includes('$1,500 + GST'), 'a 20/25 lands the founding audit');
-  assert.ok(html.includes("Three founding audits at $1,500 + GST. Once they&#39;re gone, audits move to standard rates.") || html.includes("Three founding audits at $1,500 + GST. Once they're gone, audits move to standard rates."), 'the founding line is word for word');
+  assert.ok(html.includes('$2,000 + GST'), 'a 20/25 lands the audit price');
+  assert.ok(html.includes('$2,000, $5,000 and $10,000 + GST'), 'the three fixed tiers are named');
+  assert.equal(/founding|\$1,500/i.test(html), false, 'the founding offer appears nowhere');
   assert.ok(html.includes('https://cal.com/dave-richardson/15min'), 'and the free call is one click away');
   assert.equal(/\$995|\$295|guarantee|or you don.t pay|workflow assessment/i.test(html), false, 'the retired offer appears nowhere');
   assert.ok(html.includes('I&#39;d get my Fridays back'), 'their words go in verbatim, escaped');
@@ -58,11 +59,11 @@ test('section 3 exceeding section 2 puts the disagree line in the report', () =>
 test('the price comes off the page for a 9 to 14 and for the small firm override', () => {
   const hold = recordFor({ ...golden, '5.2': 'Q_COOL', '5.4': 'P_NONE', '4.4': 'SL_OCC', '1.7': 'S3' });
   assert.equal(hold.qualification.tier, 'full_hold');
-  assert.ok(!fill(hold).includes('$1,500'));
+  assert.ok(!fill(hold).includes('$2,000'));
   assert.equal(/founding audit|\$995/i.test(fill(hold)), false);
   const tiny = recordFor({ ...golden, '1.7': 'S2' });
   assert.equal(tiny.qualification.override, true);
-  assert.ok(!fill(tiny).includes('$1,500'));
+  assert.ok(!fill(tiny).includes('$2,000'));
   assert.equal(/founding audit|\$995/i.test(fill(tiny)), false);
 });
 

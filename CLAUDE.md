@@ -41,9 +41,10 @@ and no client is named without written consent. No number without a source.
 ## Structure
 
 ```
-index.html              homepage (hero, what I build, what I help with, where
-                        to start, approach, contact). No worked-examples
-                        section since 10 Oct 2026
+index.html              homepage (hero, the AI opportunity, who it's for, how
+                        the audit works and prices, an example audit, founder,
+                        questions, builds, contact). Shared blocks come from
+                        shared/ via `cd tools && npm run shared`
 admin-load-check.html   landing page for the 6-minute AI check
 assets/nav.css, nav.js  the menu on the homepage, the check landing page and the
                         sector pages: a row with
@@ -119,19 +120,26 @@ decisions are in `~/Documents/QuantAI/Consulting/Briefs/QUANTAI-CONSULTANT-REBUI
 - **The audit:** interviews, a written report, a debrief. Every recommendation
   carries a number built from the client's own hours and rates. Builds are
   optional work after it.
-- **Founding offer:** three audits at a flat $1,500 + GST, scope capped at the
-  founder plus up to three team members, one report, one debrief. The site line
-  is fixed: "Three founding audits at $1,500 + GST. Once they're gone, audits
-  move to standard rates." No countdown, no invented deadline.
+- **Audit prices (changed 21 Nov 2026, Dave's pricing update in
+  `~/Downloads/quantai-audit-pricing-update.md`):** three fixed tiers,
+  $2,000, $5,000 and $10,000 + GST. Scope sets the price (how many people are
+  interviewed and how many parts of the business), company size is shown only
+  as a guide (5 to 15, 15 to 30, 30 to 50 staff), and Dave confirms the tier
+  on the call. QuantAI works with businesses of 5 to 50 staff, and the site
+  says over 50 isn't a fit. The price block is `shared/how-the-audit-works.html`.
+- **The founding offer is retired** ($1,500, "three founding audits", spots
+  counter, "once they're gone"). It must not come back anywhere. The removed
+  copy is archived in `docs/archive/2026-11-21-founding-offer.md`.
+- **Never on the site:** the case-study discount (a sales-call lever only),
+  free audits, and the 60-day build credit (open items for Dave).
 - **Retired, and must not appear anywhere:** the $995 assessment, its
   "built and running or you don't pay" guarantee, and the $295 first automation.
   **Never guarantee an outcome.**
 - **Page 3 of the report** (`tools/templates/report.html`) offers the
-  founding audit and the free call, for a respondent scoring 15 or more who
-  isn't a 1 to 5 person business (changed 12 Oct 2026). It carries the fixed
-  founding line word for word. When the three founding audits are gone that
-  block has to change by hand, until Phase 1 slice 5 counts them down.
-- **Not-for-profits:** the standard price less 20%.
+  audit (fixed fee from $2,000 + GST, the three tiers named) and the free
+  call, for a respondent scoring 15 or more who isn't a 1 to 5 person
+  business (changed 12 Oct 2026, prices 21 Nov 2026).
+- **Not-for-profits:** 20% off any tier, so from $1,600 + GST.
 - **Descriptor:** "Quantified AI consulting". Never "Fractional AI operations".
 - **Booking:** Cal.com, not Calendly. The free call is
   `https://cal.com/dave-richardson/15min`. The other two event types
