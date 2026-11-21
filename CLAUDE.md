@@ -33,9 +33,10 @@ several things; `docs/SURVEY.md` section 1 lists them.
   to copy (kanban, contact page) and schema conventions. It is not a working
   example of sequences, dry-run, or one-click unsubscribe.
 
-Standing rules from Dave: **no ongoing monthly costs**, so never propose a
-paid plan, even as a fallback. No invented proof: nothing unbuilt is listed as
-built, the five example projects are demonstrations and are labelled as such,
+Standing rules from Dave (reworded by him 21 Nov 2026): **no ongoing monthly
+costs**, so only ever propose a paid plan when every other avenue has been
+exhausted. No invented proof: nothing unbuilt is listed as built, the five
+example projects are just that, but they're based on realistic environments,
 and no client is named without written consent. No number without a source.
 
 ## Structure
