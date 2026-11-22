@@ -1,0 +1,9 @@
+# Image sources
+
+- `sector-*.jpg`: Unsplash, free under the Unsplash License (commercial use, no attribution required).
+  - insurance: Arlington Research, unsplash.com/photos/kN_kViDchA0
+  - accounting: Jakub Żerdzicki, unsplash.com/photos/LNnmSumlwO4
+  - recruitment: Vitaly Gariev, unsplash.com/photos/pg2eJwNVpvY
+  - not-for-profits: Vitaly Gariev, unsplash.com/photos/U20gjfPjtuI
+- `built-*.jpg`: screenshots of noomoo.com.au, carboncut.com.au and uniroles.com, 22 Nov 2026.
+- `example-report-*.jpg`: the 6-minute check's report template (`tools/templates/report.html`), filled in for the example accounting practice.

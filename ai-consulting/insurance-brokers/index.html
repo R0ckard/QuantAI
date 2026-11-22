@@ -15,7 +15,7 @@
 <script src="/assets/until.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI consulting for insurance brokers · QuantAI</title>
-<meta name="description" content="An AI audit for Australian insurance brokers of 5 to 30 people: where the week goes on renewals, re-keying and certificates, what each change is worth on your own figures, and AI kept well clear of advice.">
+<meta name="description" content="An AI audit for Australian insurance brokers of 5 to 50 people: where the week goes on renewals, re-keying and certificates, what each change is worth on your own figures, and AI kept well clear of advice.">
 <link rel="canonical" href="https://quantai.com.au/ai-consulting/insurance-brokers/">
 <meta property="og:title" content="AI consulting for insurance brokers · QuantAI">
 <meta property="og:description" content="Where AI is worth using in a broking business, what each change is worth, and why it never gives advice.">
@@ -66,6 +66,7 @@
   <p class="callnote">It's free, and you'll know by the end of the call whether an audit's worth doing.</p>
   <p class="checklink">Not ready to talk yet? <a href="/check/?sector=INS">Take the 6-minute check.</a></p>
 </div></header>
+<div class="sector-photo"><img src="/assets/img/sector-insurance.jpg" alt="People working at their desks in a busy office" width="1600" height="700"></div>
 
 <section id="week"><div class="wrap">
   <div class="sec-head">
@@ -170,6 +171,32 @@
     <h2>A free call, then the audit.</h2>
     <p>First, a 15-minute call, where you tell us where the week goes and we tell you straight whether an audit's worth doing, and if it isn't, we'll say so.</p>
   </div>
+  <ol class="flow" aria-label="How an audit runs, step by step">
+    <li><span class="n">1</span><b>A free 15-minute call</b><span class="d">Is an audit worth doing?</span></li>
+    <li><span class="n">2</span><b>Interviews</b><span class="d">You and the people who do the work</span></li>
+    <li><span class="n">3</span><b>The written report</b><span class="d">A dollar figure on every change</span></li>
+    <li><span class="n">4</span><b>The debrief</b><span class="d">A ranked plan for the next few months</span></li>
+    <li class="opt"><span class="n">+</span><b>A build, if you want one</b><span class="d">Optional, and quoted separately</span></li>
+  </ol>
+  <style>
+    .flow{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:none}
+    .flow li{position:relative;padding:0 14px 0 0}
+    .flow li::before{content:"";position:absolute;top:17px;left:36px;right:0;height:2px;background:var(--viridian400)}
+    .flow li:last-child::before{display:none}
+    .flow li.opt::before{display:none}
+    .flow li:nth-child(4)::before{background:repeating-linear-gradient(90deg,var(--viridian400) 0 6px,transparent 6px 11px)}
+    .flow .n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--viridian);color:#fff;font-weight:700;font-size:15px;margin-bottom:10px}
+    .flow .opt .n{background:#fff;color:var(--viridian);border:2px dashed var(--viridian400)}
+    .flow b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
+    .flow .d{display:block;color:var(--slate);font-size:13.5px;margin-top:3px;line-height:1.4}
+    @media(max-width:820px){
+      .flow{grid-template-columns:1fr;gap:16px}
+      .flow li{padding:0 0 0 50px;min-height:36px}
+      .flow .n{position:absolute;left:0;top:0;margin:0}
+      .flow li::before{top:36px;bottom:-16px;left:17px;right:auto;width:2px;height:auto}
+      .flow li:nth-child(4)::before{background:repeating-linear-gradient(180deg,var(--viridian400) 0 6px,transparent 6px 11px)}
+    }
+  </style>
   <div class="start">
     <div class="panel">
       <h3 style="margin:0;font-size:16px;color:var(--ink)">Then the audit</h3>
@@ -227,6 +254,18 @@
       <li><a href="https://carboncut.com.au" target="_blank" rel="noopener">CarbonCut</a>, software that turns a pile of utility bills into a carbon report a business can put in front of a tender reviewer</li>
       <li>The sales and marketing system that runs across these businesses, with lead generation, follow-up and the pipeline all in one place</li>
     </ul>
+    <div class="built">
+      <a href="https://uniroles.com" target="_blank" rel="noopener"><img src="/assets/img/built-uniroles.jpg" alt="The Uni Roles home page, a job board for university roles" width="1000" height="625" loading="lazy"><span>Uni Roles</span></a>
+      <a href="https://noomoo.com.au" target="_blank" rel="noopener"><img src="/assets/img/built-noomoo.jpg" alt="The noomoo home page, a directory of vegan venues across Australia" width="1000" height="625" loading="lazy"><span>noomoo</span></a>
+      <a href="https://carboncut.com.au" target="_blank" rel="noopener"><img src="/assets/img/built-carboncut.jpg" alt="The CarbonCut home page, software that turns utility bills into a carbon report" width="1000" height="625" loading="lazy"><span>CarbonCut</span></a>
+    </div>
+    <style>
+      .built{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 22px}
+      .built a{display:block;color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
+      .built img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;margin-bottom:6px}
+      .built a:hover img{border-color:var(--viridian400)}
+      @media(max-width:640px){.built{grid-template-columns:1fr 1fr}}
+    </style>
     <p>Every audit comes from real interviews with your team, a written report and someone with experience in the room for the debrief, and every benefit and figure in it is worked out from what you and your team share, not from somebody else's survey.</p>
     <p>If you'd like to look Dave up before you book, he's on <a href="https://www.linkedin.com/in/dave-richardson-3b4a697/" target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>

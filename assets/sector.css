@@ -116,3 +116,7 @@ footer a{color:#c7d0dc}
 .policy li{margin-bottom:10px}
 .policy li b{color:var(--ink)}
 @media(max-width:560px){.policy h1{font-size:29px}}
+
+/* the photo under the hero */
+.sector-photo{background:var(--ink)}
+.sector-photo img{display:block;width:100%;height:clamp(200px,32vw,420px);object-fit:cover}
