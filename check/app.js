@@ -194,7 +194,7 @@ function renderContact(root) {
       wrap.classList.toggle('invalid', !valid);
       const err = wrap.querySelector('.err-inline');
       err.hidden = valid;
-      err.textContent = valid ? '' : (q.type === 'email' ? 'That doesn\'t look like an email address.' : 'This one's needed.');
+      err.textContent = valid ? '' : (q.type === 'email' ? 'That doesn\'t look like an email address.' : 'This one\'s needed.');
       if (!valid) ok = false;
     }
     if (ok) { state.answers['1.5'] = state.answers['1.5'] || ''; go(state.screen + 1); } else form.querySelector('.invalid input')?.focus();
