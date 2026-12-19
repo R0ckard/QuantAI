@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/sector.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/assets/nav.css">
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/sector.js" defer></script>
@@ -35,6 +36,7 @@
 <!-- /faq-schema -->
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
@@ -69,7 +71,27 @@
   <p class="callnote">It's free, and you'll know by the end of the call whether an audit's worth doing.</p>
   <p class="checklink">Not ready to talk yet? <a href="/check/?sector=ACC">Take the 6-minute check.</a></p>
 </div></header>
-<div class="sector-photo"><img src="/assets/img/sector-accounting.jpg" alt="An accountant working through figures with a calculator and notebook" width="1600" height="700"></div>
+<div class="sector-scan"><figure class="scan" data-scan>
+  <div class="shot">
+    <img class="base" src="/assets/img/sector-accounting.jpg" alt="An accountant working through figures with a calculator and notebook" width="1600" height="700">
+    <img class="lit" src="/assets/img/sector-accounting.jpg" alt="" width="1600" height="700" aria-hidden="true">
+    <i class="beam" aria-hidden="true"></i>
+    <div class="hud" aria-hidden="true"><span class="rec">Reading the week</span><span><output>0</output> of 4 sorted</span></div>
+    <div class="boxes" aria-hidden="true">
+      <i class="box l" style="--x:8;--y:53;--w:24;--h:19"><b>1</b><span><em>AI does the legwork</em>What comes in the door</span></i>
+      <i class="box d" style="--x:31;--y:30;--w:31;--h:33"><b>2</b><span><em>AI drafts, a person checks</em>Writing the same email again</span></i>
+      <i class="box l lo" style="--x:37;--y:67;--w:22;--h:12"><b>3</b><span><em>AI does the legwork</em>Partners flying blind</span></i>
+      <i class="box s" style="--x:59;--y:48;--w:22;--h:32"><b>4</b><span><em>Stays with a person</em>Taking a tax position</span></i>
+    </div>
+  </div>
+  <ol class="legend">
+    <li class="l"><b>1</b><span><em>AI does the legwork</em>What comes in the door</span></li>
+    <li class="d"><b>2</b><span><em>AI drafts, a person checks</em>Writing the same email again</span></li>
+    <li class="l"><b>3</b><span><em>AI does the legwork</em>Partners flying blind</span></li>
+    <li class="s"><b>4</b><span><em>Stays with a person</em>Taking a tax position</span></li>
+  </ol>
+  <figcaption>An illustration of the sorting an audit does with the jobs below: what AI can do the legwork on, what it can draft for a person to check, and what stays with a person.</figcaption>
+</figure></div>
 
 <section id="week"><div class="wrap">
   <div class="sec-head">

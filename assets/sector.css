@@ -70,13 +70,58 @@ a{color:var(--viridian);text-decoration:none}a:hover{text-decoration:underline}
 .hero .checklink a{color:#fff;text-decoration:underline;text-decoration-color:var(--viridian400);text-underline-offset:4px;text-decoration-thickness:2px}
 .hero .checklink a:hover{text-decoration-color:var(--v3)}
 
-/* the photo opens out as it scrolls into view */
-.sector-photo{background:var(--night);padding:0 var(--pad) clamp(40px,6vw,80px)}
-.sector-photo img{display:block;width:100%;max-width:1240px;margin:0 auto;height:clamp(220px,36vw,520px);object-fit:cover;border-radius:4px;border:1px solid var(--hair)}
-@supports (animation-timeline: view()){
-  .sector-photo img{animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+/* the photo, read by a scan: a beam crosses it, the colour comes back behind
+   the beam, and each job it passes gets a box and a lane */
+@property --p{syntax:"<percentage>";initial-value:0%;inherits:true}
+.sector-scan{position:relative;z-index:1;padding:0 var(--pad) clamp(50px,7vw,100px)}
+.scan{max-width:1240px;margin:0 auto}
+.shot{position:relative;border:1px solid var(--hair2);border-radius:4px;overflow:hidden;background:var(--night);--p:0%;transition:--p 2.6s cubic-bezier(.45,.05,.35,1)}
+.scan.go .shot{--p:100%}
+.shot img{display:block;width:100%;height:auto}
+.shot .base{filter:grayscale(1) brightness(.45) contrast(1.1)}
+.shot .lit{position:absolute;inset:0;filter:saturate(.85) brightness(.8);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(79,209,190,.06) 1px,transparent 1px);background-size:100% 4px;mix-blend-mode:screen}
+.beam{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--v3);box-shadow:0 0 18px 4px rgba(79,209,190,.55),0 0 80px 20px rgba(79,209,190,.18);opacity:0;transition:opacity .4s}
+.scan.go .beam{opacity:1}
+.scan.done .beam{opacity:0}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font:500 11.5px/1.3 var(--qa-mono);letter-spacing:.1em;text-transform:uppercase;color:#C3CDD9;background:linear-gradient(rgba(8,16,26,.75),transparent)}
+.hud .rec{display:inline-flex;align-items:center;gap:8px;color:var(--v3)}
+.hud .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--v3);animation:pulse 2s infinite}
+.hud output{color:#fff;font-weight:600}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,209,190,.6)}70%{box-shadow:0 0 0 7px rgba(79,209,190,0)}100%{box-shadow:0 0 0 0 rgba(79,209,190,0)}}
+.box{--c:var(--v3);position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);border:1.5px solid var(--c);border-radius:2px;background:color-mix(in srgb,var(--c) 10%,transparent);opacity:0;transform:scale(1.12);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3);transition-delay:calc(var(--x) * 26ms)}
+.box.d{--c:#9EE8DC}
+.box.s{--c:var(--brass3)}
+.scan.go .box{opacity:1;transform:none}
+.box b{position:absolute;right:-1px;bottom:-1px;display:grid;place-items:center;width:20px;height:20px;background:var(--c);color:var(--night);font:600 11px/1 var(--qa-mono)}
+.box span{position:absolute;left:-1.5px;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:2px;width:max-content;max-width:240px;padding:7px 10px;background:rgba(8,16,26,.88);border:1px solid var(--c);border-radius:2px;font:600 13px/1.3 var(--qa-text);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.box span em{font:500 10px/1.2 var(--qa-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.box.in span{bottom:auto;top:44px;left:8px}
+.box.lo span{bottom:auto;top:calc(100% + 6px)}
+.legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scan figcaption{margin-top:12px;font-size:13.5px;color:#8FA0B4;max-width:52em}
+@media(max-width:900px){
+  .box span{display:none}
+  .legend{position:static;width:auto;height:auto;clip:auto;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .legend li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--hair);border-left:2px solid var(--v3);border-radius:2px;background:rgba(15,27,42,.7);color:#fff;font-size:15px;line-height:1.35}
+  .legend li.d{border-left-color:#9EE8DC}.legend li.s{border-left-color:var(--brass3)}
+  .legend b{flex:none;display:grid;place-items:center;width:22px;height:22px;background:var(--v3);color:var(--night);font:600 11px/1 var(--qa-mono)}
+  .legend li.d b{background:#9EE8DC}.legend li.s b{background:var(--brass3)}
+  .legend span{display:flex;flex-direction:column;gap:3px}
+  .legend em{font:500 10.5px/1.2 var(--qa-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#8FA0B4}
+  .hud{font-size:10px;padding:8px 10px}
 }
-@keyframes open{from{clip-path:inset(0 12% round 4px);filter:saturate(.4) brightness(.7)}to{clip-path:inset(0 0 round 4px)}}
+
+/* the live background: the homepage's glass mark and field sit behind the
+   hero and the closing call; every other section is opaque over it */
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none}
+.nogl #gl{display:none}
+body{background:var(--night)}
+section,footer{position:relative;z-index:1;background:var(--paper)}
+.hero{z-index:1;background:transparent}
+.hero .aura{display:none}
+.nogl .hero .aura{display:block}
+.nogl .hero{background:var(--night)}
 
 /* sections */
 section{padding:clamp(72px,9vw,130px) 0}
@@ -181,9 +226,11 @@ section.alt .card{background:#fff}
 #fit h2{max-width:16ch}
 
 /* the closing call: night, the aura again, big type */
-section.contact{position:relative;overflow:hidden;text-align:center;isolation:isolate;padding:clamp(110px,14vw,200px) 0}
-section.contact::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1000px,110vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from var(--spin),rgba(46,156,142,0),rgba(46,156,142,.3),rgba(20,101,92,.05),rgba(79,209,190,.2),rgba(46,156,142,0));filter:blur(80px);animation:aura 20s linear infinite;opacity:.7}
-section.contact h2{color:#fff;font-size:clamp(42px,6vw,96px);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin:0 auto}
+section.contact{position:relative;overflow:hidden;text-align:center;isolation:isolate;padding:clamp(110px,14vw,200px) 0;background:transparent;min-height:100svh;display:grid;align-content:end;padding-top:min(42vh,380px);padding-bottom:clamp(56px,7vw,90px)}
+.nogl section.contact::before{display:block}
+.nogl section.contact{background:var(--night);min-height:0;padding-top:clamp(110px,14vw,200px)}
+section.contact::before{display:none;content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1000px,110vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from var(--spin),rgba(46,156,142,0),rgba(46,156,142,.3),rgba(20,101,92,.05),rgba(79,209,190,.2),rgba(46,156,142,0));filter:blur(80px);animation:aura 20s linear infinite;opacity:.7}
+section.contact h2{text-shadow:0 2px 40px rgba(8,16,26,.85);color:#fff;font-size:clamp(42px,6vw,96px);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin:0 auto}
 section.contact p{color:#B9C4D2;font-size:clamp(17px,1.4vw,20px);max-width:30em;margin:22px auto 34px}
 footer{color:#8FA0B4;font-size:13.5px;line-height:1.8;padding:30px 0 44px;border-top:1px solid var(--hair)}
 footer a{color:var(--mist)}
@@ -212,3 +259,7 @@ footer a{color:var(--mist)}
 .policy ul{padding-left:20px;margin:0 0 12px}
 .policy li{margin-bottom:10px}
 .policy li b{color:var(--ink)}
+
+/* after the section rule, so these keep their own backgrounds */
+footer{background:var(--night)}
+@media(max-width:719px){html:not(.nogl) .hero{padding-top:max(36vh,240px)}}

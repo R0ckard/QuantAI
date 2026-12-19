@@ -95,7 +95,8 @@ export function start(canvas, { calm }) {
   addEventListener('resize', size);
 
   // Where the mark sits: right of the words in the hero, centred above the final call.
-  const hero = document.querySelector('.hero2'), end = document.querySelector('.final');
+  // The homepage uses .hero2 and .final, the sector pages .hero and section.contact.
+  const hero = document.querySelector('.hero2, .hero'), end = document.querySelector('.final, section.contact');
   const seen = { hero: true, end: false };
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => { seen[e.target === hero ? 'hero' : 'end'] = e.isIntersecting; })).observe(hero);
