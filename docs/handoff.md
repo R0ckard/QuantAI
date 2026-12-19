@@ -23,6 +23,18 @@ in this repo.** It is a module in the GTM engine at
 
 ## What's done
 
+- **Homepage redesign preview (19 Dec 2026, branch `claude/project-thread-977y23`):** Dave asked for a site
+  that looks cutting edge and speaks AI, with the Resume Bank v3 page as the bar. The new homepage is at
+  `next/index.html` (noindex, canonical to `/`) with its moving parts in `next/field.js`. A fixed canvas of
+  dots, one per hour of a 14-person broker's week (the existing example audit), sorts itself as the reader
+  scrolls: the 30 hours of repeat work, the quick wins matrix, then the sum. "Your turn" runs the same sum on
+  the visitor's own hours and rate, using `CONSTANTS` and `roundTo` from `check/model.js`. Copy is the live
+  site's, rearranged, plus a "where AI stays out" band built from the sector pages' own rules. The FAQ keeps
+  the `shared:core-faq` markers; the price block is a restyled copy of `shared/how-the-audit-works.html`, so
+  until the sector pages get the same look, a price change has to be made in both. Not live: promoting it
+  means moving it over `index.html` and `field.js` into `assets/`, dropping the preview-only meta.
+  Competitor research Dave mentioned wasn't found on the Mac; ask where it is.
+
 - **Copy rewrite and tiered pricing (21 Nov 2026, branch `copy-rewrite-and-tiered-pricing`, not pushed):**
   Dave's copy workbook (`~/Downloads/QuantAI_Website_Copy_Editing_Workbook.docx`) applied to the
   homepage, and the same direction (sell the benefit, less detail, less "me doing everything")
