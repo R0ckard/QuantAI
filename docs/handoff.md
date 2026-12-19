@@ -23,19 +23,20 @@ in this repo.** It is a module in the GTM engine at
 
 ## What's done
 
-- **Homepage redesign preview (19 Dec 2026, branch `claude/project-thread-977y23`):** Dave asked for a site
-  that looks cutting edge and speaks AI, with the Resume Bank v3 page as the bar. The new homepage is at
-  `next/index.html` (noindex, canonical to `/`) with its script in `next/app.js`. A first version with a
-  field of dots and five pinned scroll scenes was rejected by Dave the same day as confusing and slow. The
-  current hero is a live console: example jobs stream in, are read and sorted into "AI does the legwork",
-  "AI drafts, a person checks" and "Stays with a person", and visitors can type their own (keyword rules,
-  labelled on the page as a simple demonstration). The example audit is one section: the findings matrix
-  beside the sum, with hours and rate as sliders, using `CONSTANTS` and `roundTo` from `check/model.js`.
-  The FAQ keeps the `shared:core-faq` markers; the price block is a restyled copy of
-  `shared/how-the-audit-works.html`, so until the sector pages get the same look a price change has to be
-  made in both. Promoting it means moving it over `index.html`, `app.js` into `assets/`, and dropping the
-  preview-only meta.
-  Competitor research Dave mentioned wasn't found on the Mac; ask where it is.
+- **Homepage redesign, version 2 (19 Dec 2026, branch `claude/project-thread-977y23`, waiting for Dave
+  to merge and push):** Dave asked for a site that looks cutting edge and speaks AI, with the Resume Bank
+  v3 page as the bar. Two earlier versions were rejected or superseded the same day (a dots field with
+  pinned scroll scenes, then a plain triage console). Version 2 is now `index.html`, with
+  `assets/app.js` (console, example sum, scroll effects) and `assets/scene.js` (a three.js glass QuantAI
+  mark over a shader background, three.js 0.170.0 from cdn.jsdelivr.net through an importmap, with a
+  plain fallback when WebGL fails). Dave checked it on an iPhone 17. The console sorts example jobs into
+  "AI does the legwork", "AI drafts, a person checks" and "Stays with a person", and visitors can type
+  their own (keyword rules, labelled as a simple demonstration). The example sum uses `CONSTANTS` and
+  `roundTo` from `check/model.js`. The homepage now carries only the `shared:core-faq` block; its price
+  block is its own copy, and `tools/test/sector-pages.test.js` checks its three amounts and scope lines
+  match `shared/how-the-audit-works.html`, so a price change still has to be made in both. `next/` is
+  gone (history keeps it). Next: the four sector pages in the same style. Competitor research Dave
+  mentioned wasn't found on the Mac; ask where it is.
 
 - **Copy rewrite and tiered pricing (21 Nov 2026, branch `copy-rewrite-and-tiered-pricing`, not pushed):**
   Dave's copy workbook (`~/Downloads/QuantAI_Website_Copy_Editing_Workbook.docx`) applied to the

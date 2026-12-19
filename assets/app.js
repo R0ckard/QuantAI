@@ -1,4 +1,4 @@
-// The homepage's moving parts.
+// The homepage's moving parts. The 3D hero lives in scene.js.
 //
 // The hero is a small demonstration of what the audit does: jobs from a
 // working week arrive one at a time, are read, and are sorted into what AI
@@ -111,29 +111,45 @@ async function typeWhy(item) {
 }
 
 async function file(item) {
-  const lane = lanes[item.lane], ul = $('ul', lane);
+  const lane = lanes[item.lane], ul = $('ul', lane), out = $('output', lane);
   const chip = document.createElement('li');
   chip.className = 'chip' + (item.yours ? ' yours' : '');
   chip.textContent = item.text;
+  const move = () => {
+    ul.prepend(chip);
+    while (ul.children.length > 3) ul.lastElementChild.remove();
+    out.textContent = +out.textContent + 1;
+  };
+  const r = job.getBoundingClientRect();
+  const onScreen = r.bottom > 0 && r.top < innerHeight;
+  if (!calm && onScreen && document.startViewTransition) {
+    // The browser morphs the card into its place in the lane.
+    job.style.viewTransitionName = 'moving';
+    const vt = document.startViewTransition(() => {
+      job.style.viewTransitionName = '';
+      chip.style.viewTransitionName = 'moving';
+      move();
+      txt.textContent = ''; why.textContent = ''; from.innerHTML = '&nbsp;';
+    });
+    await vt.finished.catch(() => {});
+    chip.style.viewTransitionName = '';
+    return;
+  }
   chip.style.opacity = '0';
-  ul.prepend(chip);
-  while (ul.children.length > 3) ul.lastElementChild.remove();
-  if (!calm) {
-    const a = job.getBoundingClientRect(), b = chip.getBoundingClientRect();
+  move();
+  if (!calm && onScreen) {
+    const b = chip.getBoundingClientRect();
     const fly = document.createElement('p');
     fly.className = 'chip flyer' + (item.yours ? ' yours' : '');
     fly.textContent = item.text;
-    Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px' });
     document.body.append(fly);
     await fly.animate([
-      { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', opacity: 1 },
-      { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', opacity: 1 },
-    ], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.catch(() => {});
+      { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px' },
+      { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px' },
+    ], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished.catch(() => {});
     fly.remove();
   }
   chip.style.opacity = '';
-  const out = $('output', lane);
-  out.textContent = +out.textContent + 1;
 }
 
 async function one(item) {
@@ -247,4 +263,86 @@ if ('IntersectionObserver' in window && hero) {
   new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; set(); }).observe(hero);
   if (end) new IntersectionObserver(e => { atEnd = e[0].isIntersecting || e[0].boundingClientRect.top < 0; set(); }).observe(end);
 }
+
+/* ---------- version 2 ---------- */
+// The live 3D hero: loaded on its own so the rest of the page never waits for it.
+const gl = $('#gl');
+if (gl) import('./scene.js').then(m => m.start(gl, { calm })).catch(() => document.documentElement.classList.add('nogl'));
+
+// The headline thickens under the pointer, letter by letter, on the font's weight axis.
+const flex = $('[data-flex]');
+if (flex) {
+  const wrap = n => {
+    [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const wd = document.createElement('span'); wd.className = 'wd';
+          [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; wd.append(s); });
+          frag.append(wd);
+        });
+        c.replaceWith(frag);
+      } else wrap(c);
+    });
+  };
+  wrap(flex);
+  flex.setAttribute('aria-label', flex.textContent);
+  const cs = $$('.c', flex);
+  if (finePointer && !calm) {
+    let raf = 0, mx = -1e4, my = -1e4;
+    const paint = () => {
+      raf = 0;
+      for (const c of cs) {
+        const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+        c.style.setProperty('--w', Math.round(500 + 380 * Math.max(0, 1 - d / 240)));
+      }
+    };
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  }
+}
+
+// The manifesto lights up word by word as it scrolls past.
+$$('[data-words]').forEach(p => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (/^\s+$/.test(w) || !w) frag.append(w); else { const s = document.createElement('span'); s.className = 'wv'; s.textContent = w; frag.append(s); } });
+      c.replaceWith(frag);
+    } else walk(c);
+  });
+  walk(p);
+});
+
+// Bento tiles: a spotlight follows the pointer, and the example figure counts up.
+const bento = $('[data-bento]');
+if (bento) {
+  bento.addEventListener('pointermove', e => $$('.tile', bento).forEach(t => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', `${e.clientX - r.left}px`); t.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count;
+      if (calm) return;
+      const t0 = performance.now();
+      const tick = t => { const p = clamp((t - t0) / 1400); el.textContent = money(roundTo(to * (1 - (1 - p) ** 3), 100)); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: 1 });
+    $$('[data-count]', bento).forEach(el => cio.observe(el));
+  }
+}
+
+// Main buttons lean towards the pointer when it comes close.
+if (finePointer && !calm) $$('[data-magnet], .final .btn.go').forEach(b => {
+  b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+  });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
 }

@@ -81,10 +81,18 @@ test('no long dashes anywhere a prospect reads, and every sector page is in the 
   for (const slug of Object.keys(MOCKUPS)) assert.ok(sitemap.includes(`https://quantai.com.au/ai-consulting/${slug}/`));
 });
 
-test('the homepage carries the same shared half, so the audit is described one way across the site', () => {
+test('the homepage describes the audit the same way as the shared half', () => {
   const html = read('index.html');
   assert.equal(build(html), html, 'run npm run shared');
-  for (const name of ['who-its-for', 'how-the-audit-works', 'founder', 'contact', 'core-faq', 'mockup-cta']) assert.ok(html.includes(`<!-- shared:${name} -->`), name);
+  // The homepage has its own design (Dec 2026), so it carries only the shared
+  // questions. Its prices must still say exactly what the shared price block says.
+  assert.ok(html.includes('<!-- shared:core-faq -->'), 'core-faq');
+  const shared = read('shared/how-the-audit-works.html');
+  const amounts = [...shared.matchAll(/class="amt">([^<]+)</g)].map(m => m[1].trim());
+  const scopes = [...shared.matchAll(/class="scope">([^<]+)</g)].map(m => m[1].trim());
+  assert.equal(amounts.length, 3);
+  for (const a of amounts) assert.ok(html.includes(`class="amt">${a}<`), a);
+  for (const s of scopes) assert.ok(html.includes(s), s);
   const questions = (html.match(/<details><summary>/g) || []).length;
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema['@type'], 'FAQPage');

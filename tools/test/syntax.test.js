@@ -53,7 +53,7 @@ test('every inline script in a page parses', () => {
   const broken = [];
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
-    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
+    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")(?![^>]*type="importmap")[^>]*>([\s\S]*?)<\/script>/g)) {
       try {
         new Function(m[1]);
       } catch (err) {

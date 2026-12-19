@@ -42,10 +42,13 @@ and no client is named without written consent. No number without a source.
 ## Structure
 
 ```
-index.html              homepage (hero, the AI opportunity, who it's for, how
-                        the audit works and prices, an example audit, founder,
-                        questions, builds, contact). Shared blocks come from
-                        shared/ via `cd tools && npm run shared`
+index.html              homepage (Dec 2026 design: 3D hero, triage console, what
+                        the audit gives you, example audit, prices, questions,
+                        contact). Its own price block must match
+                        shared/how-the-audit-works.html (a test checks); only
+                        the FAQ comes from shared/ via `cd tools && npm run shared`
+assets/app.js, scene.js the homepage's moving parts; scene.js is the three.js
+                        hero, loaded from jsdelivr, with a no-WebGL fallback
 admin-load-check.html   landing page for the 6-minute AI check
 assets/nav.css, nav.js  the menu on the homepage, the check landing page and the
                         sector pages: a row with
