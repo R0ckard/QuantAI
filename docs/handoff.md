@@ -36,7 +36,10 @@ in this repo.** It is a module in the GTM engine at
   block is its own copy, and `tools/test/sector-pages.test.js` checks its three amounts and scope lines
   match `shared/how-the-audit-works.html`, so a price change still has to be made in both. `next/` is
   gone (history keeps it). The four sector pages and the privacy page were restyled to match the same day
-  (`assets/sector.css` rewritten, new `assets/sector.js`; no three.js there, the hero is a CSS aura). Competitor research Dave
+  (`assets/sector.css` rewritten, new `assets/sector.js`). After Dave called them bland next to the homepage,
+  they got the same three.js hero and closing call (`scene.js` handles both pages), and each photo became a
+  scan that boxes four of that sector's jobs into the three lanes (box positions are percentages per photo,
+  set in each page's HTML). Competitor research Dave
   mentioned wasn't found on the Mac; ask where it is.
 
 - **Copy rewrite and tiered pricing (21 Nov 2026, branch `copy-rewrite-and-tiered-pricing`, not pushed):**
