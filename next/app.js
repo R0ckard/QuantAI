@@ -1,0 +1,250 @@
+// The homepage's moving parts.
+//
+// The hero is a small demonstration of what the audit does: jobs from a
+// working week arrive one at a time, are read, and are sorted into what AI
+// can take on, what it drafts for a person to check, and what stays with a
+// person. Visitors can type one of their own. The sorting is a handful of
+// keyword rules, labelled on the page as a simple demonstration, because the
+// real sorting is done in the audit's interviews.
+//
+// The sum in the example section uses the 6-minute check's own model, so this
+// page can never quote a different number of weeks or a different
+// recoverable share from the check.
+import { CONSTANTS, roundTo } from '/check/model.js';
+
+{
+const { WEEKS, RECOVERABLE_LOW: LO, RECOVERABLE_HIGH: HI } = CONSTANTS;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const money = n => '$' + Math.round(n).toLocaleString('en-AU');
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+
+/* ---------- the console ---------- */
+const JOBS = [
+  { from: 'Email from a client', text: 'Hi, could you send our certificate of currency for the Henley Street site?', lane: 1, hl: ['certificate of currency'],
+    why: 'Same request, same documents, every time. AI drafts the reply with the certificate attached, and a person checks it and sends it.' },
+  { from: 'Renewals list', text: 'Renewal information is still outstanding from 14 clients due next month', lane: 0, hl: ['still outstanding'],
+    why: 'Chasing on a schedule is legwork. AI sends the reminders and tracks the replies, and flags anyone who goes quiet.' },
+  { from: 'Admin task', text: 'Enter the new client details into the insurer portal as well as our own system', lane: 0, hl: ['insurer portal', 'our own system'],
+    why: 'The same details typed in twice. AI carries them across, and a person only looks at the ones that don\'t match.' },
+  { from: 'Email from a client', text: 'Are we covered for storm damage to the warehouse roof?', lane: 2, hs: ['covered'],
+    why: 'That\'s a question about cover, which is advice, so it stays with a licensed person. AI can pull the policy wording together first.' },
+  { from: 'Finance task', text: 'Funder report due Friday, and the figures are spread across three spreadsheets', lane: 1, hl: ['Funder report', 'three spreadsheets'],
+    why: 'AI gathers the figures and drafts the report, and a person checks every number before it goes to the funder.' },
+  { from: 'Practice inbox', text: 'Third reminder to the Nguyens for their bank statements', lane: 0, hl: ['Third reminder'],
+    why: 'Document chasing follows a pattern. AI sends the reminders and files what comes back, and the accountant does the accounting.' },
+  { from: 'Recruitment task', text: 'Decide the shortlist for the Collins Street role', lane: 2, hs: ['Decide the shortlist'],
+    why: 'A decision about a candidate stays with the recruiter. AI never screens, ranks or shortlists anyone.' },
+  { from: 'Recruitment task', text: 'Write up this morning\'s three interviews for the client', lane: 1, hl: ['Write up'],
+    why: 'Write-ups follow the same shape, so AI drafts them from the notes, and the recruiter checks each one before the client sees it.' },
+];
+
+// Rules for a job the visitor types in. First match wins.
+const RULES = [
+  { lane: 2, re: /\b(advice|advis\w*|cover(ed|age)?|claims?|eligib\w*|diagnos\w*|shortlist\w*|hir(e|ing)|fir(e|ing)|tax position|sign(ing)? ?off|approv\w*|legal|lodg\w*|decid\w*|decision\w*|recommend\w*|disciplin\w*|counsel\w*|complain\w*|pric(e|ing) a)\b/i,
+    why: 'That\'s a judgement call, so it stays with a person. AI can pull the file together first, so the decision takes less time.' },
+  { lane: 0, re: /\b(chas\w*|remind\w*|follow(ing)?[- ]?ups?|re-?key\w*|enter\w*|entry|typ(e|ing)|copy\w*|past(e|ing)|portals?|spreadsheets?|data|schedul\w*|book\w*|diar(y|ies)|calendar\w*|sort\w*|triag\w*|fil(e|ing)|tag\w*|reconcil\w*|timesheets?|onboard\w*|status|track\w*|inbox\w*|admin|forms?|updat\w*|renew\w*)\b/i,
+    why: 'Repeat work with a clear pattern. AI can do the legwork and flag anything odd to a person.' },
+  { lane: 1, re: /\b(emails?|repl(y|ies|ying)|respon\w*|letters?|reports?|proposals?|quot(e|es|ing)|grants?|applications?|newsletters?|minutes|notes|write[- ]?ups?|writ(e|ing)|summar\w*|certificates?|ads?|invoic\w*|board papers?|draft\w*|posts?|content|brief\w*)\b/i,
+    why: 'It follows the same shape most of the time, so AI drafts it and a person checks it before it goes anywhere.' },
+];
+
+const job = $('#job'), from = $('#from'), txt = $('#txt'), why = $('#why'), jobn = $('#jobn');
+const lanes = $$('[data-lane]');
+const queue = [];
+let demo = 0, seen = 0, visible = true, running = false;
+
+function classify(text) {
+  for (const r of RULES) {
+    const m = text.match(r.re);
+    if (m) return { lane: r.lane, why: r.why, [r.lane === 2 ? 'hs' : 'hl']: [m[0]] };
+  }
+  return { lane: 1, why: 'Hard to tell from one line, which is exactly what the interviews are for. For now, AI drafts and a person checks.' };
+}
+
+function wordsOf(text) { return text.split(/(\s+)/).filter(Boolean); }
+
+async function stream(text) {
+  txt.textContent = '';
+  const caret = document.createElement('span'); caret.className = 'caret';
+  const spans = [];
+  for (const w of wordsOf(text)) {
+    const s = document.createElement('span'); s.textContent = w; spans.push(s);
+  }
+  if (calm) { spans.forEach(s => txt.append(s)); return spans; }
+  txt.append(caret);
+  for (const s of spans) { caret.before(s); if (/\S/.test(s.textContent)) await wait(55); }
+  await wait(250);
+  caret.remove();
+  return spans;
+}
+
+function mark(spans, phrases, cls) {
+  const words = spans.map(s => s.textContent.toLowerCase().replace(/[^\w'-]/g, ''));
+  for (const p of phrases || []) {
+    const pw = p.toLowerCase().split(/\s+/).map(w => w.replace(/[^\w'-]/g, ''));
+    const solid = words.map((w, i) => [w, i]).filter(([w]) => w);
+    for (let a = 0; a + pw.length <= solid.length; a++) {
+      if (pw.every((w, k) => solid[a + k][0] === w)) {
+        const first = solid[a][1], last = solid[a + pw.length - 1][1];
+        for (let i = first; i <= last; i++) spans[i].classList.add(cls);
+        break;
+      }
+    }
+  }
+}
+
+async function typeWhy(item) {
+  why.textContent = '';
+  const tag = document.createElement('b');
+  tag.textContent = ['AI does the legwork. ', 'AI drafts, a person checks. ', 'Stays with a person. '][item.lane];
+  if (item.lane === 2) tag.className = 's';
+  why.append(tag);
+  const rest = document.createTextNode('');
+  why.append(rest);
+  if (calm) { rest.textContent = item.why; return; }
+  for (let i = 0; i <= item.why.length; i += 3) { rest.textContent = item.why.slice(0, i); await wait(14); }
+  rest.textContent = item.why;
+}
+
+async function file(item) {
+  const lane = lanes[item.lane], ul = $('ul', lane);
+  const chip = document.createElement('li');
+  chip.className = 'chip' + (item.yours ? ' yours' : '');
+  chip.textContent = item.text;
+  chip.style.opacity = '0';
+  ul.prepend(chip);
+  while (ul.children.length > 3) ul.lastElementChild.remove();
+  if (!calm) {
+    const a = job.getBoundingClientRect(), b = chip.getBoundingClientRect();
+    const fly = document.createElement('p');
+    fly.className = 'chip flyer' + (item.yours ? ' yours' : '');
+    fly.textContent = item.text;
+    Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px' });
+    document.body.append(fly);
+    await fly.animate([
+      { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', opacity: 1 },
+      { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', opacity: 1 },
+    ], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.catch(() => {});
+    fly.remove();
+  }
+  chip.style.opacity = '';
+  const out = $('output', lane);
+  out.textContent = +out.textContent + 1;
+}
+
+async function one(item) {
+  seen += 1;
+  jobn.textContent = item.yours ? 'Yours' : `Job ${seen}`;
+  from.textContent = item.from;
+  why.textContent = '';
+  job.classList.remove('scan'); void job.offsetWidth; job.classList.add('scan');
+  const spans = await stream(item.text);
+  mark(spans, item.hl, 'hl');
+  mark(spans, item.hs, 'hs');
+  await wait(350);
+  await typeWhy(item);
+  await wait(item.yours ? 2600 : 1500);
+  await file(item);
+  await wait(500);
+}
+
+async function loop() {
+  if (running) return;
+  running = true;
+  while (visible || queue.length) {
+    const item = queue.shift() || JOBS[demo++ % JOBS.length];
+    await one(item);
+    if (calm && !queue.length) break;
+  }
+  running = false;
+}
+
+if (job) {
+  $('#ask').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#mine'), text = input.value.trim().slice(0, 120);
+    if (!text) { input.focus(); return; }
+    input.value = '';
+    queue.length = 0;
+    queue.push({ from: 'Your job', text, yours: true, ...classify(text) });
+    loop();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting && !document.hidden; if (visible) loop(); }).observe(job);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) loop(); });
+  } else loop();
+  if (calm) { for (let i = 0; i < 6; i++) queue.push(JOBS[demo++]); loop(); }
+}
+
+/* ---------- the sum ---------- */
+const hrs = $('#hrs'), rate = $('#rate');
+function sums() {
+  const h = +hrs.value, c = +rate.value, total = h * c * WEEKS;
+  $('#hrs-o').textContent = h;
+  $('#rate-o').textContent = money(c);
+  $('#weeks').textContent = WEEKS;
+  $('#share').textContent = `${Math.round(LO * 100)}% to ${Math.round(HI * 100)}%`;
+  $('#y-cost').textContent = money(roundTo(total, 1000));
+  $('#y-range').textContent = `${money(roundTo(total * LO, 1000))} to ${money(roundTo(total * HI, 1000))} a year`;
+  $('#y-hrs').textContent = `${roundTo(h * WEEKS * LO, 10).toLocaleString('en-AU')} to ${roundTo(h * WEEKS * HI, 10).toLocaleString('en-AU')}`;
+  $('#whose').textContent = h === 30 && c === 50
+    ? 'The example broker\'s figures. Real results vary, because every business is different.'
+    : 'Your rough numbers, with the same weeks and recoverable share as the 6-minute check. The audit replaces them with what your team tells us.';
+  [hrs, rate].forEach(r => r.style.setProperty('--p', `${((r.value - r.min) / (r.max - r.min)) * 100}%`));
+}
+if (hrs && rate) { hrs.addEventListener('input', sums); rate.addEventListener('input', sums); sums(); }
+
+/* ---------- small touches ---------- */
+// Labels decode into place the first time they come into view.
+const GLYPHS = '01#%/<>+=·';
+function scramble(el) {
+  const nodes = [];
+  const walk = n => n.childNodes.forEach(c => c.nodeType === 3 ? nodes.push([c, c.textContent]) : walk(c));
+  walk(el);
+  const t0 = performance.now(), dur = 650;
+  const tick = t => {
+    const p = clamp((t - t0) / dur);
+    nodes.forEach(([n, s]) => {
+      const keep = Math.floor(s.length * p);
+      n.textContent = s.slice(0, keep) + [...s.slice(keep)].map(ch => ch === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+    });
+    if (p < 1) requestAnimationFrame(tick); else nodes.forEach(([n, s]) => { n.textContent = s; });
+  };
+  requestAnimationFrame(tick);
+}
+if (!calm && 'IntersectionObserver' in window) {
+  const kicks = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { kicks.unobserve(e.target); scramble(e.target); } }), { threshold: 1 });
+  $$('[data-scramble]').forEach(el => kicks.observe(el));
+}
+
+// The 5 to 50 bar grows when it comes into view.
+const scale = $('[data-scale] .on');
+if (scale && !calm && 'IntersectionObserver' in window) {
+  scale.style.setProperty('--grow', 0);
+  const grow = new IntersectionObserver(es => { if (es[0].isIntersecting) { scale.style.setProperty('--grow', 1); grow.disconnect(); } }, { threshold: 0.6 });
+  grow.observe(scale);
+}
+
+// Cards lean towards the pointer.
+if (finePointer && !calm) $$('[data-tilt]').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    c.style.setProperty('--ry', `${px * 7}deg`); c.style.setProperty('--rx', `${-py * 7}deg`);
+  });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+});
+
+// The menu bar firms up once the hero has scrolled away, and on phones the
+// call button follows the reader until the final call to action.
+const nav = $('.nav'), hero = $('.hero'), bar = $('#callbar'), end = $('#contact');
+if ('IntersectionObserver' in window && hero) {
+  let past = false, atEnd = false;
+  const set = () => { bar && bar.classList.toggle('on', past && !atEnd); nav && nav.classList.toggle('solid', past); };
+  new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; set(); }).observe(hero);
+  if (end) new IntersectionObserver(e => { atEnd = e[0].isIntersecting || e[0].boundingClientRect.top < 0; set(); }).observe(end);
+}
+}
