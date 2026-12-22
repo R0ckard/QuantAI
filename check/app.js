@@ -171,9 +171,9 @@ function renderContact(root) {
     const type = q.type === 'email' ? 'email' : q.type === 'phone' ? 'tel' : 'text';
     return `<div class="field" data-id="${id}">
       <label for="f-${id}">${esc(q.label)}${q.optional ? ' <span>(optional)</span>' : ''}</label>
-      <input type="${type}" id="f-${id}" name="${id}" autocomplete="${q.autocomplete || 'off'}" ${q.optional ? '' : 'required'} value="${esc(state.answers[id] || '')}" ${q.type === 'email' ? 'inputmode="email"' : ''} ${q.type === 'phone' ? 'inputmode="tel"' : ''}>
-      ${q.helper ? `<p class="helper">${esc(q.helper)}</p>` : ''}
-      <p class="err-inline" hidden></p>
+      <input type="${type}" id="f-${id}" name="${id}" aria-describedby="${q.helper ? `h-${id} ` : ''}e-${id}" autocomplete="${q.autocomplete || 'off'}" ${q.optional ? '' : 'required'} value="${esc(state.answers[id] || '')}" ${q.type === 'email' ? 'inputmode="email"' : ''} ${q.type === 'phone' ? 'inputmode="tel"' : ''}>
+      ${q.helper ? `<p class="helper" id="h-${id}">${esc(q.helper)}</p>` : ''}
+      <p class="err-inline" id="e-${id}" hidden></p>
     </div>`;
   }).join('');
   root.innerHTML = `${sectionBanner(sec)}
@@ -192,6 +192,7 @@ function renderContact(root) {
       const val = (state.answers[id] || '').trim();
       const valid = isValidAnswer(q, val);
       wrap.classList.toggle('invalid', !valid);
+      wrap.querySelector('input').setAttribute('aria-invalid', String(!valid));
       const err = wrap.querySelector('.err-inline');
       err.hidden = valid;
       err.textContent = valid ? '' : (q.type === 'email' ? 'That doesn\'t look like an email address.' : 'This one\'s needed.');
@@ -215,10 +216,10 @@ function renderQuestion(root, q) {
       return `<li><button type="button" class="opt${multi ? ' multi' : ''}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${checked}" data-code="${esc(o[0])}"><span class="key">${i + 1 <= 9 ? i + 1 : ''}</span><span class="box"></span><span class="txt">${esc(o[1])}</span></button></li>`;
     }).join('') + '</ul>' + (multi ? '<p class="helper" style="margin-top:10px">Tick everything that applies.</p>' : '');
   } else if (q.type === 'long') {
-    body = `<div class="field"><textarea id="ta" name="${q.id}" maxlength="2000" placeholder="A sentence or two is plenty.">${esc(state.answers[q.id] || '')}</textarea><p class="err-inline" hidden>A few words are needed here, it's the most useful part of the report.</p></div>`;
+    body = `<div class="field"><textarea id="ta" name="${q.id}" aria-labelledby="q-title" aria-describedby="e-ta" maxlength="2000" placeholder="A sentence or two is plenty.">${esc(state.answers[q.id] || '')}</textarea><p class="err-inline" id="e-ta" hidden>A few words are needed here, it's the most useful part of the report.</p></div>`;
   }
   root.innerHTML = `${showBanner ? sectionBanner(sec) : `<p class="kick">${esc(sec.name)}</p>`}
-    <h1>${esc(q.label)}</h1>
+    <h1 id="q-title">${esc(q.label)}</h1>
     ${q.helper ? `<p class="helper">${esc(q.helper)}</p>` : ''}
     <div class="q-body">${body}</div>
     <div class="actions"><button type="button" class="btn ghost" id="back">Back</button>${q.type === 'single' ? '<button type="button" class="btn primary" id="next">Next</button>' : '<button type="button" class="btn primary" id="next">Next</button>'}</div>
@@ -255,7 +256,7 @@ function renderQuestion(root, q) {
     ta.focus({ preventScroll: true });
   }
   next.addEventListener('click', () => {
-    if (!isValidAnswer(q, state.answers[q.id])) { const e = root.querySelector('.err-inline'); if (e) e.hidden = false; return; }
+    if (!isValidAnswer(q, state.answers[q.id])) { const e = root.querySelector('.err-inline'); if (e) { e.hidden = false; $('#ta')?.setAttribute('aria-invalid', 'true'); } return; }
     if (q.probe) startProbe(q.id);
     go(state.screen + 1);
   });
@@ -310,8 +311,8 @@ function renderProbe(root, forId) {
     return;
   }
   root.innerHTML = `<p class="kick">${esc(sec.name)} · one more on that</p>
-    <h1>${esc(p.question)}</h1>
-    <div class="q-body"><div class="field"><textarea id="ta" maxlength="1000" placeholder="Optional. A line is enough.">${esc(p.answer || '')}</textarea></div></div>
+    <h1 id="q-title">${esc(p.question)}</h1>
+    <div class="q-body"><div class="field"><textarea id="ta" aria-labelledby="q-title" maxlength="1000" placeholder="Optional. A line is enough.">${esc(p.answer || '')}</textarea></div></div>
     <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><span><button type="button" class="btn link" id="skip">Skip</button> <button type="button" class="btn primary" id="next">Next</button></span></div>`;
   const ta = $('#ta');
   ta.addEventListener('input', () => { p.answer = ta.value; p.skipped = false; save(); });
