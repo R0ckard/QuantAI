@@ -1,0 +1,41 @@
+/* The site chat (assets/chat.js). Night and paper with viridian as the one
+   accent, hairlines not shadows, corners 2 to 4px, as the rest of the site.
+   Every rule is scoped to .qa-chat so nothing leaks into the page. */
+.qa-chat{--c-night:#08101A;--c-ink:#0F1B2A;--c-slate:#40536B;--c-line:#E7EBEF;--c-paper:#F6F5F1;--c-v:#14655C;--c-v4:#2E9C8E;--c-v3:#4FD1BE;--c-v050:#E5F8F5;
+  --c-sans:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;--c-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  position:fixed;right:18px;bottom:18px;z-index:80;font:400 15px/1.5 var(--c-sans);color:var(--c-ink)}
+@media(max-width:720px){.qa-chat{right:12px;bottom:84px}}
+.qa-chat *{box-sizing:border-box}
+.qa-chat .qc-open{display:flex;align-items:center;gap:9px;background:var(--c-night);color:#fff;border:1px solid rgba(79,209,190,.45);border-radius:4px;padding:11px 15px;font:600 14px/1 var(--c-sans);cursor:pointer}
+.qa-chat .qc-open:hover{border-color:var(--c-v3)}
+.qa-chat .qc-open .dot{width:8px;height:8px;border-radius:50%;background:var(--c-v3)}
+.qa-chat .qc-panel{display:none;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:var(--c-paper);border:1px solid #C7D0DC;border-radius:4px;overflow:hidden}
+.qa-chat.on .qc-panel{display:flex}
+.qa-chat.on .qc-open{display:none}
+.qa-chat .qc-head{background:var(--c-night);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.qa-chat .qc-head b{display:block;font:600 15px/1.3 var(--c-sans)}
+.qa-chat .qc-head small{display:block;color:#B9C4D2;font-size:12.5px;line-height:1.4;margin-top:2px}
+.qa-chat .qc-close{background:none;border:0;color:#B9C4D2;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.qa-chat .qc-close:hover{color:#fff}
+.qa-chat .qc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qa-chat .qc-msg{max-width:88%;padding:9px 12px;border-radius:4px;white-space:pre-wrap;word-wrap:break-word}
+.qa-chat .qc-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--c-line)}
+.qa-chat .qc-msg.me{align-self:flex-end;background:var(--c-v050);border:1px solid #BFE9E2}
+.qa-chat .qc-msg.wait{color:var(--c-slate);font-style:italic}
+.qa-chat .qc-act{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px}
+.qa-chat .qc-act a,.qa-chat .qc-act button{display:inline-block;background:var(--c-v4);color:#04201C;border:0;border-radius:4px;padding:8px 12px;font:600 13.5px/1.2 var(--c-sans);text-decoration:none;cursor:pointer}
+.qa-chat .qc-act a:hover,.qa-chat .qc-act button:hover{background:var(--c-v3)}
+.qa-chat .qc-form{align-self:stretch;background:#fff;border:1px solid var(--c-line);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qa-chat .qc-form label{font:500 12px/1.3 var(--c-mono);letter-spacing:.04em;color:var(--c-slate)}
+.qa-chat .qc-form input,.qa-chat .qc-form textarea{width:100%;font:400 14.5px/1.4 var(--c-sans);padding:8px 9px;border:1px solid #C7D0DC;border-radius:2px;background:#fff;color:var(--c-ink)}
+.qa-chat .qc-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qa-chat .qc-form p{margin:0;font-size:12.5px;color:var(--c-slate)}
+.qa-chat .qc-form p a{color:var(--c-v)}
+.qa-chat .qc-form .err{color:#9A3412}
+.qa-chat .qc-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--c-line);background:#fff}
+.qa-chat .qc-in textarea{flex:1;resize:none;font:400 15px/1.4 var(--c-sans);padding:8px 9px;border:1px solid #C7D0DC;border-radius:2px;max-height:110px;color:var(--c-ink);background:#fff}
+.qa-chat .qc-in button{background:var(--c-v);color:#fff;border:0;border-radius:4px;padding:0 14px;font:600 14px/1 var(--c-sans);cursor:pointer}
+.qa-chat .qc-in button:disabled{opacity:.5;cursor:default}
+.qa-chat :focus-visible{outline:2px solid var(--c-v4);outline-offset:2px}
+.qa-chat .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.qa-chat *{transition:none !important}}

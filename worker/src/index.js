@@ -5,6 +5,9 @@
 // GET  /api/pull       bearer token, returns submissions not yet processed
 // POST /api/mark       bearer token, marks one processed
 // POST /api/forward    bearer token, passes one submission to the board again
+// POST /api/chat       one turn of the site chat (src/chat.js)
+// POST /api/chat/lead  details left in the site chat
+// GET  /api/chats      bearer token, recent chat transcripts
 // GET  /api/health
 //
 // Rules this file keeps: no secret leaves the worker, no answer or email
@@ -17,6 +20,11 @@ import { score, qualify, publicEstimate } from '../../check/model.js';
 import { MODELS, PROBE_SYSTEM, probeMessages, cleanProbe } from './ai.js';
 import { confirmationEmail, alertEmail } from './emails.js';
 import { forwardToEngine, isReservedAddress, isTestSubmission, unsubscribeHeaders } from './forward.js';
+import { chatTurn, chatLead, listChats, forwardChatLead, ChatError } from './chat.js';
+
+// The chat makes its Anthropic client through this, so its own tests never
+// need the SDK installed.
+const createClient = env => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20000, fetch: (...a) => globalThis.fetch(...a) });
 
 const PROBE_IDS = QUESTIONS.filter(q => q.probe).map(q => q.id);
 const LIMITS = Object.freeze({
@@ -48,11 +56,14 @@ export async function handle(request, env, ctx) {
       case 'GET /api/pull': requireToken(request, env); body = await pull(env, url); break;
       case 'POST /api/mark': requireToken(request, env); body = await mark(request, env); break;
       case 'POST /api/forward': requireToken(request, env); body = await forward(request, env); break;
+      case 'POST /api/chat': body = await chatTurn(request, env, { createClient }); break;
+      case 'POST /api/chat/lead': body = await chatLead(request, env, { sendEmail, forward: forwardChatLead }); break;
+      case 'GET /api/chats': requireToken(request, env); body = await listChats(env, url); break;
       default: throw new HttpError(404, 'not_found');
     }
     return json(body, 200, cors);
   } catch (e) {
-    if (e instanceof HttpError) return json({ ok: false, error: e.message }, e.status, cors);
+    if (e instanceof HttpError || e instanceof ChatError) return json({ ok: false, error: e.message }, e.status, cors);
     console.error(`${route} failed: ${e && e.name}`);
     return json({ ok: false, error: 'server_error' }, 500, cors);
   }
