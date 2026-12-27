@@ -1,0 +1,25 @@
+# QuantAI
+
+> AI consulting for Australian businesses. An audit that finds where AI is worth using in your business and puts a figure on each recommendation, worked out from your own hours and rates. Based in Melbourne, for businesses of about 5 to 50 people.
+
+QuantAI is the trading name of Jobchange Australia (ABN 30 724 947 983). It works in two steps: a free 15-minute call, where you tell us where the week goes and we tell you straight whether an audit's worth doing, and then the audit itself, which is interviews with you and the people who do the work, a written report and a debrief.
+
+The report sorts every job into three places: AI does the legwork, AI drafts and a person checks, or it stays with a person. Every recommendation says who checks the work, and every report lists the jobs AI should stay away from in that business and why. Builds are optional work after the audit, quoted separately.
+
+Audit prices are fixed, set by how many people are interviewed and how many parts of the business are looked at, and confirmed on the call: $2,000 + GST (typically 5 to 15 staff), $5,000 + GST (typically 15 to 30 staff) and $10,000 + GST (typically 30 to 50 staff). Not-for-profits get 20% off any tier.
+
+## Pages
+
+- [Homepage](https://quantai.com.au/): how the audit works, an example audit, prices and common questions
+- [The 6-minute AI check](https://quantai.com.au/admin-load-check.html): a free online check of where a team's week goes, for people who'd rather not talk first
+- [AI consulting for insurance brokers](https://quantai.com.au/ai-consulting/insurance-brokers/): renewals, re-keying and certificates, with AI kept well clear of advice
+- [AI consulting for accounting firms](https://quantai.com.au/ai-consulting/accounting-firms/): onboarding and the document chase, with a registered tax or BAS agent signing off
+- [AI consulting for recruitment agencies](https://quantai.com.au/ai-consulting/recruitment-agencies/): job ads, interview write-ups and client updates, with AI that never screens, ranks or shortlists a candidate
+- [AI consulting for not-for-profits](https://quantai.com.au/ai-consulting/not-for-profits/): grant applications, acquittals and board papers, with AI that never decides who gets support
+- [How a build works](https://quantai.com.au/how-it-works/): what happens if an audit finds something worth building
+- [Privacy](https://quantai.com.au/privacy/)
+
+## Contact
+
+- [Book the free 15-minute call](https://cal.com/dave-richardson/15min)
+- Email: dave@quantai.com.au

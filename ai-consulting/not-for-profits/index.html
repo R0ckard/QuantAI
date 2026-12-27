@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/sector.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/assets/nav.css">
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/sector.js" defer></script>
@@ -33,8 +34,12 @@
 <!-- faq-schema -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a not-for-profit price?","acceptedAnswer":{"@type":"Answer","text":"Yes. Not-for-profits get 20% off any audit, so it starts at $1,600 + GST."}},{"@type":"Question","name":"Will AI be deciding who gets support?","acceptedAnswer":{"@type":"Answer","text":"No, and the audit won't recommend anything that does. AI can draft the application, the report and the board paper, and your staff decide who's eligible and what a client needs, every time."}},{"@type":"Question","name":"What about our clients' information?","acceptedAnswer":{"@type":"Answer","text":"Anything the audit recommends has to keep client information inside tools that are approved for it, with nothing pasted into a personal or free AI account, and the audit says plainly where a job shouldn't go anywhere near an AI tool at all, which in a lot of services means the case notes."}},{"@type":"Question","name":"Can AI write our grant applications?","acceptedAnswer":{"@type":"Answer","text":"It can draft them from one approved description of each program and your real figures, and that's where most of the time goes. A person still reads every one before it goes in, because a funder is backing your organisation, and an application that promises something you can't deliver costs far more than the hours it saved."}},{"@type":"Question","name":"Our board will want to know about the risks.","acceptedAnswer":{"@type":"Answer","text":"That's fair, and the report's written so that you can put it in front of them. Every recommendation says what could go wrong and who checks the work, and the list of jobs AI should stay away from is in there too."}},{"@type":"Question","name":"What's in the report?","acceptedAnswer":{"@type":"Answer","text":"Where the week goes, written up from the interviews, then every job that's worth changing with a figure on it from your team's own numbers, the ones AI should stay away from and why, and a plan for the next few months ranked by effort and by what each change is worth."}},{"@type":"Question","name":"Do we have to hire you to build anything?","acceptedAnswer":{"@type":"Answer","text":"No. The report's yours, and it's written so that your own team, or anyone else you choose, can run with it. If you'd rather have it built for you, that's something we can talk about once you've seen the plan."}},{"@type":"Question","name":"Do we need to be using AI already?","acceptedAnswer":{"@type":"Answer","text":"No. Plenty of the businesses we talk to are using it in bits and pieces or not at all, and that's fine, because the audit starts from where your week goes and not from the tools."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"That mostly depends on your diary and how many of the team are being interviewed, so you'll get dates on the call rather than a guess here."}},{"@type":"Question","name":"What happens to what we tell you?","acceptedAnswer":{"@type":"Answer","text":"Interviews are only recorded with your OK, and everything your team shares is kept private and used for your audit and nothing else. Client details stay in business-grade tools that don't train on what goes into them, recordings are deleted 90 days after the debrief (or sooner if you ask), and nothing about your business is ever published without your written OK."}}]}</script>
 <!-- /faq-schema -->
+<!-- site-schema -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://quantai.com.au/ai-consulting/not-for-profits/#service","name":"AI consulting for not-for-profits","serviceType":"AI consulting","description":"Where AI is worth using in a not-for-profit, what each change is worth, and why it never decides who gets support.","url":"https://quantai.com.au/ai-consulting/not-for-profits/","provider":{"@type":"ProfessionalService","@id":"https://quantai.com.au/#org","name":"QuantAI","url":"https://quantai.com.au/"},"areaServed":{"@type":"Country","name":"Australia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QuantAI","item":"https://quantai.com.au/"},{"@type":"ListItem","position":2,"name":"AI consulting for not-for-profits","item":"https://quantai.com.au/ai-consulting/not-for-profits/"}]}]}</script>
+<!-- /site-schema -->
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
@@ -69,7 +74,29 @@
   <p class="callnote">It's free, and you'll know by the end of the call whether an audit's worth doing.</p>
   <p class="checklink">Not ready to talk yet? <a href="/check/?sector=NFP">Take the 6-minute check.</a></p>
 </div></header>
-<div class="sector-photo"><img src="/assets/img/sector-nfp.jpg" alt="Volunteers working together outdoors" width="1600" height="700"></div>
+<div class="sector-scan"><figure class="scan" data-scan>
+  <div class="shot">
+    <img class="base" src="/assets/img/scene-nfp.jpg" alt="A small not-for-profit office with a grant form on a monitor, a volunteer roster on the wall, board papers beside a laptop report and a support worker talking with an older woman on a sofa" width="864" height="348">
+    <img class="lit" src="/assets/img/scene-nfp.jpg" alt="" width="864" height="348" aria-hidden="true">
+    <i class="beam" aria-hidden="true"></i>
+    <div class="hud" aria-hidden="true"><span class="rec">Reading the week</span><span><output>0</output> of 5 sorted</span></div>
+    <div class="boxes" aria-hidden="true">
+      <i class="box d" style="--x:2;--y:48;--w:16;--h:23"><b>1</b><span><em>AI drafts, a person checks</em>Grant applications</span></i>
+      <i class="box l" style="--x:28.5;--y:21;--w:16;--h:35"><b>2</b><span><em>AI does the legwork</em>Volunteer rosters</span></i>
+      <i class="box d lo" style="--x:41;--y:68;--w:9.5;--h:11"><b>3</b><span><em>AI drafts, a person checks</em>Board papers</span></i>
+      <i class="box d" style="--x:51;--y:61;--w:7;--h:15"><b>4</b><span><em>AI drafts, a person checks</em>Acquittals and funder reports</span></i>
+      <i class="box s" style="--x:74;--y:44;--w:26;--h:50"><b>5</b><span><em>Stays with a person</em>Time with the people you support</span></i>
+    </div>
+  </div>
+  <ol class="legend">
+    <li class="d"><b>1</b><span><em>AI drafts, a person checks</em>Grant applications</span></li>
+    <li class="l"><b>2</b><span><em>AI does the legwork</em>Volunteer rosters</span></li>
+    <li class="d"><b>3</b><span><em>AI drafts, a person checks</em>Board papers</span></li>
+    <li class="d"><b>4</b><span><em>AI drafts, a person checks</em>Acquittals and funder reports</span></li>
+    <li class="s"><b>5</b><span><em>Stays with a person</em>Time with the people you support</span></li>
+  </ol>
+  <figcaption>An illustration of the sorting an audit does with the jobs below: what AI can do the legwork on, what it can draft for a person to check, and what stays with a person.</figcaption>
+</figure></div>
 
 <section id="week"><div class="wrap">
   <div class="sec-head">
@@ -258,7 +285,7 @@
       <li>The sales and marketing system that runs across these businesses, with lead generation, follow-up and the pipeline all in one place</li>
     </ul>
     <div class="built">
-      <a href="https://uniroles.com" target="_blank" rel="noopener"><img src="/assets/img/built-uniroles.jpg" alt="The Uni Roles home page, a job board for university roles" width="1000" height="625" loading="lazy"><span>Uni Roles</span></a>
+      <a href="https://uniroles.com.au" target="_blank" rel="noopener"><img src="/assets/img/built-uniroles.jpg" alt="The Uni Roles home page, a job board for university roles" width="1000" height="625" loading="lazy"><span>Uni Roles</span></a>
       <a href="https://noomoo.com.au" target="_blank" rel="noopener"><img src="/assets/img/built-noomoo.jpg" alt="The noomoo home page, a directory of vegan venues across Australia" width="1000" height="625" loading="lazy"><span>noomoo</span></a>
       <a href="https://carboncut.com.au" target="_blank" rel="noopener"><img src="/assets/img/built-carboncut.jpg" alt="The CarbonCut home page, software that turns utility bills into a carbon report" width="1000" height="625" loading="lazy"><span>CarbonCut</span></a>
     </div>

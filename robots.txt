@@ -1,3 +1,10 @@
 User-agent: *
 Allow: /
+# Build-time fragments, the local report pipeline, the worker's source and
+# internal notes are served by GitHub Pages but aren't pages anyone should land on.
+Disallow: /shared/
+Disallow: /tools/
+Disallow: /worker/
+Disallow: /docs/
+Disallow: /_templates/
 Sitemap: https://quantai.com.au/sitemap.xml
