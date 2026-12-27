@@ -126,7 +126,10 @@ function render() {
   const root = $('#screen');
   const done = answeredCount();
   $('#count').textContent = s.type === 'question' ? `${questionNumber(s.id)} of ${QUESTION_COUNT}` : (s.type === 'contact' ? `1 of ${QUESTION_COUNT}` : '');
-  $('#bar').style.width = `${Math.round((done / QUESTION_COUNT) * 100)}%`;
+  const pct = Math.round((done / QUESTION_COUNT) * 100);
+  $('#bar').style.width = `${pct}%`;
+  $('#bar').parentElement.setAttribute('aria-valuenow', String(pct));
+  $('#bar').parentElement.setAttribute('aria-valuetext', `${done} of ${QUESTION_COUNT} answered`);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 
   switch (s.type) {
