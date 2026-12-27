@@ -23,6 +23,26 @@ in this repo.** It is a module in the GTM engine at
 
 ## What's done
 
+- **Homepage QA, SEO and AEO, and a lead magnet template (22 Dec 2026, branch
+  `claude/homepage-seo-lead-magnet`, made from `claude/project-thread-977y23`, not merged):**
+  job 8 of Dave's sprint. Accessibility: small grey text on the homepage now meets
+  WCAG AA contrast, the headline is read once by screen readers instead of letter by
+  letter, the two sliders announce hours and dollars, only the yearly result is a live
+  region, the console is a named region and reads out where a visitor's own job landed,
+  and the `.sr` class is the standard visually hidden pattern. The price block's
+  "+ GST" now has a space before it in the text, with the visual gap unchanged. SEO and
+  AEO: the homepage has og: tags and a `site-schema` JSON-LD block (the business with its
+  ABN, the free call and the three audit prices as offers, + GST), each sector page has a
+  Service and a breadcrumb, the check landing page has a canonical, robots.txt keeps
+  `/shared/`, `/tools/`, `/worker/`, `/docs/` and `/_templates/` out of search, and
+  `llms.txt` sums the site up from its own copy. The sitemap was already complete, so it
+  wasn't changed. `_templates/lead-magnet/index.html` is a page template with placeholders
+  only (Jekyll doesn't publish underscore folders, and it's noindex too), with a form that
+  sends nothing. `tools/test/seo.test.js` checks all of it, including that the schema
+  prices match `shared/how-the-audit-works.html`. Open: which lead magnet comes first,
+  where its form should send to, and whether the five demonstration pages belong in the
+  sitemap.
+
 - **Homepage redesign, version 2 (19 Dec 2026, branch `claude/project-thread-977y23`, waiting for Dave
   to merge and push):** Dave asked for a site that looks cutting edge and speaks AI, with the Resume Bank
   v3 page as the bar. Two earlier versions were rejected or superseded the same day (a dots field with
@@ -36,7 +56,10 @@ in this repo.** It is a module in the GTM engine at
   block is its own copy, and `tools/test/sector-pages.test.js` checks its three amounts and scope lines
   match `shared/how-the-audit-works.html`, so a price change still has to be made in both. `next/` is
   gone (history keeps it). The four sector pages and the privacy page were restyled to match the same day
-  (`assets/sector.css` rewritten, new `assets/sector.js`; no three.js there, the hero is a CSS aura). Competitor research Dave
+  (`assets/sector.css` rewritten, new `assets/sector.js`). After Dave called them bland next to the homepage,
+  they got the same three.js hero and closing call (`scene.js` handles both pages), and each photo became a
+  scan that boxes four of that sector's jobs into the three lanes (box positions are percentages per photo,
+  set in each page's HTML). Competitor research Dave
   mentioned wasn't found on the Mac; ask where it is.
 
 - **Site chat (22 Dec 2026, branch `claude/site-chat`, not pushed, worker not deployed):** Dave wanted a

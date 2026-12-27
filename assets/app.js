@@ -105,9 +105,12 @@ async function typeWhy(item) {
   why.append(tag);
   const rest = document.createTextNode('');
   why.append(rest);
-  if (calm) { rest.textContent = item.why; return; }
+  // A visitor's own job is read out once it's sorted, since the typing effect isn't.
+  const tell = () => { const said = $('#said'); if (item.yours && said) said.textContent = `${item.text}: ${tag.textContent}${item.why}`; };
+  if (calm) { rest.textContent = item.why; tell(); return; }
   for (let i = 0; i <= item.why.length; i += 3) { rest.textContent = item.why.slice(0, i); await wait(14); }
   rest.textContent = item.why;
+  tell();
 }
 
 async function file(item) {
@@ -202,6 +205,8 @@ function sums() {
   const h = +hrs.value, c = +rate.value, total = h * c * WEEKS;
   $('#hrs-o').textContent = h;
   $('#rate-o').textContent = money(c);
+  hrs.setAttribute('aria-valuetext', `${h} hours a week`);
+  rate.setAttribute('aria-valuetext', `${money(c)} an hour`);
   $('#weeks').textContent = WEEKS;
   $('#share').textContent = `${Math.round(LO * 100)}% to ${Math.round(HI * 100)}%`;
   $('#y-cost').textContent = money(roundTo(total, 1000));
@@ -287,8 +292,12 @@ if (flex) {
       } else wrap(c);
     });
   };
+  const plain = flex.textContent.replace(/\s+/g, ' ').trim();
   wrap(flex);
-  flex.setAttribute('aria-label', flex.textContent);
+  // Screen readers get the headline once, as plain text, instead of letter by letter.
+  $$('.wd', flex).forEach(w => w.setAttribute('aria-hidden', 'true'));
+  const said = document.createElement('span'); said.className = 'sr'; said.textContent = plain;
+  flex.append(said);
   const cs = $$('.c', flex);
   if (finePointer && !calm) {
     let raf = 0, mx = -1e4, my = -1e4;

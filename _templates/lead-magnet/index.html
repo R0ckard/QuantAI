@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<!--
+  Lead magnet page template (Dec 2026).
+
+  Everything in [SQUARE BRACKETS] is a placeholder, and nothing here is a real
+  offer yet. The first lead magnet hasn't been picked, so this page has no
+  title, figures, claims or quotes of its own, and none should be added until
+  they're real and have a source (no number without a source, no invented
+  proof, and Australian consumer law covers misleading claims).
+
+  This folder starts with an underscore, so GitHub Pages doesn't publish it,
+  and robots.txt and the noindex tag below keep it out of search as well. To
+  make a real page from it:
+
+    1. Copy this file to a new folder, for example /free/<slug>/index.html.
+    2. Replace every placeholder, including the title, description, canonical
+       and og: tags, and remove the "Template" banner and data-template.
+    3. Point the form at somewhere that stores it. Nothing collects these yet:
+       the check's worker only takes check submissions, and inbound leads are
+       meant to land in the GTM engine. The consent words must match
+       CONSENT_WORDING in check/questions.js, or have their own single source.
+    4. Add the Google tag and first-touch.js from the sector pages' head, so
+       visits are measured like the rest of the site.
+    5. Take out the noindex tag once it's live, and add the URL to sitemap.xml.
+
+  Preview locally: python3 -m http.server 8765 --bind 127.0.0.1, then open
+  http://127.0.0.1:8765/_templates/lead-magnet/
+-->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[LEAD MAGNET TITLE] · QuantAI</title>
+<meta name="description" content="[ONE OR TWO SENTENCES ON WHAT THE READER GETS AND WHO IT'S FOR]">
+<link rel="canonical" href="https://quantai.com.au/[PATH]/">
+<meta property="og:title" content="[LEAD MAGNET TITLE] · QuantAI">
+<meta property="og:description" content="[ONE OR TWO SENTENCES ON WHAT THE READER GETS AND WHO IT'S FOR]">
+<meta property="og:url" content="https://quantai.com.au/[PATH]/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sector.css">
+<link rel="stylesheet" href="/assets/nav.css">
+<script src="/assets/nav.js" defer></script>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+.tpl-banner{position:sticky;top:0;z-index:60;background:#A9803E;color:#1B1203;font:600 13px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 16px}
+.ph{background:rgba(169,128,62,.14);outline:1px dashed #A9803E;outline-offset:2px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.get{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media(max-width:860px){.get{grid-template-columns:1fr}}
+.cover{aspect-ratio:707/1000;max-width:340px;border:1px dashed #A9803E;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--slate,#40536B);font-size:14px}
+.lm-form{display:grid;gap:16px;max-width:520px}
+.lm-form label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lm-form input[type=text],.lm-form input[type=email]{width:100%;min-height:48px;padding:10px 14px;border:1px solid #C7D0DC;border-radius:4px;font:inherit;background:#fff;color:#0F1B2A}
+.lm-form input:focus-visible{outline:2px solid #14655C;outline-offset:2px}
+.lm-form .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.lm-form .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+.lm-form .small{font-size:14px;color:var(--slate,#40536B)}
+.lm-form [role=status]{font-size:15px;min-height:1.4em}
+</style>
+</head>
+<body>
+<p class="tpl-banner" role="note">Template: every highlighted part is a placeholder, and the form doesn't send anything</p>
+<div class="nav"><div class="wrap">
+  <a href="/" aria-label="QuantAI home"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504.99 85.12" role="img" aria-label="QuantAI"><g transform="translate(0.000 0.000) scale(1.88489)"><rect x="0" y="36" width="20" height="8" fill="#FFFFFF"/><rect x="12" y="18" width="8" height="26" fill="#FFFFFF"/><rect x="12" y="18" width="16" height="8" fill="#FFFFFF"/><rect x="28" y="0" width="8" height="26" fill="#2E9C8E"/><rect x="28" y="0" width="20" height="8" fill="#2E9C8E"/></g><g transform="translate(117.45 78.82)"><path fill="#FFFFFF" fill-rule="nonzero" d="M38.48 0.98 C43.17 0.98 47.56 0.14 51.52 -1.47 L57.62 6.30 L70.12 6.30 L60.02 -6.69 C67.33 -13.03 71.83 -23.14 71.83 -36.33 C71.83 -59.86 57.52 -73.73 38.48 -73.73 C19.39 -73.73 5.03 -59.86 5.03 -36.33 C5.03 -12.89 19.39 0.98 38.48 0.98 Z M34.38 -24.27 L44.09 -11.47 C42.33 -10.98 40.44 -10.69 38.48 -10.69 C26.56 -10.69 18.11 -19.78 18.11 -36.33 C18.11 -52.98 26.56 -62.06 38.48 -62.06 C50.30 -62.06 58.69 -53.03 58.69 -36.33 C58.69 -27.39 56.30 -20.66 52.20 -16.36 L46.09 -24.27 L34.38 -24.27 Z M102.73 0.69 C110.64 0.69 116.36 -3.12 119.62 -10.94 L119.73 -0.00 L131.79 -0.00 L131.79 -54.59 L119.04 -54.59 L119.04 -22.61 C119.04 -14.70 114.15 -10.11 107.42 -10.11 C100.78 -10.11 96.73 -14.50 96.73 -21.83 L96.73 -54.59 L84.03 -54.59 L84.03 -19.88 C84.03 -6.73 91.50 0.69 102.73 0.69 Z M160.49 1.12 C168.99 1.12 174.17 -2.83 176.56 -7.52 L177.06 -7.52 L177.06 -0.00 L189.21 -0.00 L189.21 -36.47 C189.21 -51.03 177.20 -55.28 166.95 -55.28 C156.01 -55.28 147.03 -50.64 143.81 -41.02 L155.57 -38.62 C156.88 -42.23 160.65 -45.52 166.99 -45.52 C173.20 -45.52 176.51 -42.39 176.51 -37.06 L176.51 -36.81 C176.51 -33.06 172.51 -32.91 163.04 -31.89 C152.49 -30.77 142.24 -27.64 142.24 -15.33 C142.24 -4.59 150.10 1.12 160.49 1.12 Z M163.78 -8.30 C158.40 -8.30 154.54 -10.75 154.54 -15.48 C154.54 -20.45 158.84 -22.56 164.56 -23.34 C167.82 -23.78 174.90 -24.66 176.62 -26.03 L176.62 -19.58 C176.62 -13.53 171.59 -8.30 163.78 -8.30 Z M215.38 -31.98 C215.38 -39.89 220.26 -44.48 227.06 -44.48 C233.70 -44.48 237.70 -40.09 237.70 -32.77 L237.70 -0.00 L250.38 -0.00 L250.38 -34.72 C250.38 -47.86 242.96 -55.28 231.74 -55.28 C223.73 -55.28 218.07 -51.38 214.84 -43.70 L214.70 -54.59 L202.68 -54.59 L202.68 -0.00 L215.38 -0.00 L215.38 -31.98 Z M289.11 -54.59 L278.57 -54.59 L278.57 -67.58 L265.86 -67.58 L265.86 -54.59 L258.11 -54.59 L258.11 -44.62 L265.86 -44.62 L265.86 -14.31 C265.86 -4.64 271.68 0.73 282.13 0.73 C284.82 0.73 287.85 0.39 290.63 -0.44 L288.63 -10.25 C287.41 -9.97 285.16 -9.62 283.99 -9.62 C280.13 -9.62 278.57 -11.42 278.57 -15.38 L278.57 -44.62 L289.11 -44.62 L289.11 -54.59 Z M294.87 -0.00 L309.13 -0.00 L315.09 -18.02 L342.29 -18.02 L348.49 -0.00 L362.79 -0.00 L336.82 -72.75 L320.26 -72.75 L294.87 -0.00 Z M318.56 -28.52 L321.63 -37.80 C323.63 -44.28 325.84 -52.44 328.42 -62.59 C331.10 -52.55 333.40 -44.48 335.54 -37.80 L338.73 -28.52 L318.56 -28.52 Z M385.54 -72.75 L372.51 -72.75 L372.51 -0.00 L385.54 -0.00 L385.54 -72.75 Z"/></g></svg></a>
+  <nav class="links" id="navlinks" aria-label="Site">
+    <div class="drop">
+      <button type="button" class="dropbtn" aria-expanded="false" aria-controls="sectorlinks">By sector</button>
+      <div class="droplist" id="sectorlinks">
+        <a href="/ai-consulting/insurance-brokers/">Insurance</a>
+        <a href="/ai-consulting/accounting-firms/">Accounting</a>
+        <a href="/ai-consulting/recruitment-agencies/">Recruitment</a>
+        <a href="/ai-consulting/not-for-profits/">Not-for-profits</a>
+      </div>
+    </div>
+    <a href="/#how">How the audit works</a>
+    <a href="/check/">6-minute check</a>
+  </nav>
+  <a href="https://cal.com/dave-richardson/15min" target="_blank" rel="noopener" class="cta">Book a call</a>
+  <button type="button" class="navtoggle" aria-expanded="false" aria-controls="navlinks"><i aria-hidden="true"></i>Menu</button>
+</div></div>
+
+<main>
+<header class="hero"><div class="aura" aria-hidden="true"></div><div class="wrap">
+  <div class="eyebrow"><span class="ph">[FORMAT, FOR EXAMPLE A GUIDE OR A CHECKLIST]</span> · Free from QuantAI</div>
+  <h1><span class="ph">[LEAD MAGNET TITLE, SAYING WHAT THE READER GETS]</span></h1>
+  <p class="lead"><span class="ph">[ONE OR TWO SENTENCES ON WHO IT'S FOR AND WHAT THEY'LL BE ABLE TO DO AFTER READING IT. NO FIGURES OR RESULTS UNLESS THEY'RE REAL AND SOURCED.]</span></p>
+  <div class="btnrow">
+    <a class="btn primary" href="#get">Get it free</a>
+  </div>
+  <p class="callnote"><span class="ph">[WHAT THEY HAVE TO GIVE, FOR EXAMPLE "Just your name and email."]</span></p>
+</div></header>
+
+<section id="inside"><div class="wrap">
+  <div class="sec-head">
+    <div class="kick">What's inside</div>
+    <h2><span class="ph">[A HEADING ON WHAT THE READER WALKS AWAY WITH]</span></h2>
+    <p><span class="ph">[A SHORT PARAGRAPH ON WHY IT'S WORTH THEIR TIME, WRITTEN IN QUANTAI'S VOICE: "WE", CONTRACTIONS, NO DASHES.]</span></p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3><span class="ph">[WHAT'S INSIDE, PART 1]</span></h3><p><span class="ph">[ONE OR TWO SENTENCES]</span></p></div>
+    <div class="card"><h3><span class="ph">[WHAT'S INSIDE, PART 2]</span></h3><p><span class="ph">[ONE OR TWO SENTENCES]</span></p></div>
+    <div class="card"><h3><span class="ph">[WHAT'S INSIDE, PART 3]</span></h3><p><span class="ph">[ONE OR TWO SENTENCES]</span></p></div>
+  </div>
+</div></section>
+
+<section id="get" class="alt"><div class="wrap get">
+  <div>
+    <div class="sec-head">
+      <div class="kick">Get your copy</div>
+      <h2><span class="ph">[A HEADING FOR THE FORM, FOR EXAMPLE "Where should we send it?"]</span></h2>
+      <p><span class="ph">[HOW IT ARRIVES AND WHEN, FOR EXAMPLE BY EMAIL STRAIGHT AWAY, AND WHAT ELSE, IF ANYTHING, THEY'LL HEAR FROM US. IF IT'S A SERIES SENT OVER SEVERAL WEEKS, SAY HOW MANY AND HOW OFTEN.]</span></p>
+    </div>
+    <form class="lm-form" id="lm-form" data-template novalidate>
+      <div>
+        <label for="lm-name">First name</label>
+        <input type="text" id="lm-name" name="name" autocomplete="given-name" required>
+      </div>
+      <div>
+        <label for="lm-email">Work email</label>
+        <input type="email" id="lm-email" name="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="lm-business">Business name <span class="small">(optional)</span></label>
+        <input type="text" id="lm-business" name="business" autocomplete="organization">
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="lm-consent" name="consent" required>
+        <label for="lm-consent" style="font-weight:400;margin:0"><span class="ph">[CONSENT WORDING, FROM ITS SINGLE SOURCE. NOT TICKED BY DEFAULT.]</span></label>
+      </div>
+      <p class="small">Your details are handled as our <a href="/privacy/">privacy policy</a> describes. <span class="ph">[HOW TO UNSUBSCRIBE, ONCE THE EMAILS EXIST]</span></p>
+      <div><button type="submit" class="btn primary">Send it to me</button></div>
+      <p role="status" id="lm-status"></p>
+    </form>
+  </div>
+  <div class="cover" role="img" aria-label="Placeholder for a cover image of the lead magnet"><span class="ph">[COVER IMAGE, 707 BY 1000, WITH ALT TEXT THAT SAYS WHAT IT SHOWS]</span></div>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="sec-head">
+    <div class="kick">After you've read it</div>
+    <h2>If you'd like the real figure for your business.</h2>
+    <p>The audit interviews you and the people who do the work, then shows you which jobs are worth changing, which aren't, and what each change is worth, worked out from your own hours and rates. It starts with a free 15-minute call, and you'll know by the end of it whether an audit's worth doing.</p>
+  </div>
+  <div class="btnrow">
+    <a class="btn primary" href="https://cal.com/dave-richardson/15min" target="_blank" rel="noopener">Book a 15-minute call</a>
+    <a class="btn ghost" href="/check/">Take the 6-minute check</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div style="color:#c7d0dc;font-weight:600">QuantAI · Quantified AI consulting</div>
+  <div><a href="mailto:dave@quantai.com.au">dave@quantai.com.au</a> · Melbourne, Australia · <a href="/">quantai.com.au</a> · <a href="/privacy/">Privacy</a></div>
+  <div>Jobchange Australia trading as QuantAI · ABN 30 724 947 983</div>
+</div></footer>
+
+<script>
+// While this is a template, the form checks itself and stops there, so nothing
+// is sent anywhere. Remove data-template once the form has a real place to go.
+(function () {
+  var form = document.getElementById('lm-form'), status = document.getElementById('lm-status');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    if (!form.hasAttribute('data-template')) return;
+    e.preventDefault();
+    var bad = [].slice.call(form.querySelectorAll('[required]')).filter(function (f) { return !f.checkValidity(); });
+    if (bad.length) { status.textContent = 'Please fill in your first name and email, and tick the box.'; bad[0].focus(); return; }
+    status.textContent = 'Template only: nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>
