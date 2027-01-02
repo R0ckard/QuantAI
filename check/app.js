@@ -5,6 +5,7 @@
 import { CONFIG } from './config.js';
 import { SECTIONS, QUESTIONS, QUESTION_COUNT, CONSENT_WORDING, byId, optionLabel, isValidAnswer } from './questions.js';
 import { score, publicEstimate, formatAUD } from './model.js';
+import { sectorFromSearch, restore } from './resume.js';
 
 const CONTACT_IDS = ['1.1', '1.2', '1.3', '1.4', '1.5'];
 const PROBE_IDS = QUESTIONS.filter(q => q.probe).map(q => q.id);
@@ -23,14 +24,7 @@ SCREENS.push({ type: 'results' });
 const params = new URLSearchParams(location.search);
 const clean = v => (v || '').toString().slice(0, 60).replace(/[^\w .-]/g, '');
 
-// A sector page links here with ?sector=ins (any code from question 1.6, in
-// either case) and that answer starts picked. It is only a head start: the
-// question is still shown and they can change it.
-function sectorFromLink() {
-  const want = (params.get('sector') || '').trim().toUpperCase();
-  const hit = want && byId['1.6'].options.find(o => o[0] === want);
-  return hit ? hit[0] : '';
-}
+function sectorFromLink() { return sectorFromSearch(location.search, byId['1.6'].options); }
 
 // Where they came from (addendum v3 row 5): this page's own link first, then
 // the first arrival that /assets/first-touch.js remembered on any page.
@@ -75,20 +69,14 @@ function uuid() {
 }
 
 function load() {
-  try {
-    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
-    if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved && saved.answers && typeof saved.screen === 'number') {
-      state = { ...state, ...saved, submitted: null };
-      if (params.get('src')) state.src = clean(params.get('src'));
-      if (params.get('ref')) state.ref = clean(params.get('ref'));
-      if (!saved.came) state.came = attribution();
-      if (state.screen >= SCREENS.length - 2) state.screen = SCREENS.length - 3; // never resume onto submit or results
-    }
-  } catch (e) { /* storage unavailable, carry on in memory */ }
-  const sector = sectorFromLink();
-  if (sector && !state.answers['1.6']) state.answers['1.6'] = sector;
+  let raw = null;
+  try { raw = localStorage.getItem(CONFIG.STORAGE_KEY); } catch (e) { /* storage unavailable, carry on in memory */ }
+  state = restore(state, raw, {
+    sector: sectorFromLink(),
+    src: clean(params.get('src')),
+    ref: clean(params.get('ref')),
+    maxScreen: SCREENS.length - 3, // never resume onto submit or results
+  });
 }
 function save() {
   if (state.submitted) return; // once it's gone, nothing goes back into storage
@@ -125,6 +113,7 @@ function render() {
   const s = SCREENS[state.screen];
   const root = $('#screen');
   const done = answeredCount();
+  document.body.classList.toggle('on-intro', s.type === 'intro'); // the intro is the dark hero, the rest sit on paper
   $('#count').textContent = s.type === 'question' ? `${questionNumber(s.id)} of ${QUESTION_COUNT}` : (s.type === 'contact' ? `1 of ${QUESTION_COUNT}` : '');
   const pct = Math.round((done / QUESTION_COUNT) * 100);
   $('#bar').style.width = `${pct}%`;
