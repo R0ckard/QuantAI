@@ -56,3 +56,14 @@ test('every HTML page in the demonstration folders has the site menu and footer'
     assert.ok(!/class="nav"/.test(html) && !/(^|[^-\w])\.nav\{/m.test(html), rel);
   }
 });
+
+test('on a phone the menu starts folded: nothing sets the links to show after the shared menu rules', () => {
+  // On 2 Jan the check and the demo pages went live with the links showing
+  // under the bar on a phone, because their own .nav .links rule won over
+  // assets/nav.css, which hides them below 981px until Menu is pressed.
+  const check = read('check/index.html');
+  assert.ok(check.indexOf('href="check.css"') < check.indexOf('href="/assets/nav.css"'), 'check.css loads before nav.css');
+  const demo = read('assets/demo.css');
+  const outside = demo.replace(/@media\(min-width:981px\)\{[^\n]*\}\}/g, '');
+  assert.ok(!/\.links\{display:flex/.test(outside), 'demo.css shows the links in a row only on a wide screen');
+});

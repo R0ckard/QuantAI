@@ -39,7 +39,8 @@
 .nav.qa-frame .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:calc(1240px + 2 * var(--qa-pad));margin:0 auto;padding:0 var(--qa-pad)}
 .nav.qa-frame a{text-decoration:none;border:0;background:none}
 .nav.qa-frame .logo{height:21px;width:auto;display:block}
-.nav.qa-frame .links{display:flex;gap:24px;align-items:center}
+/* the links sit in a row only on a wide screen: below 981px assets/nav.css folds them behind the Menu button */
+@media(min-width:981px){.nav.qa-frame .links{display:flex;gap:24px;align-items:center}}
 .nav.qa-frame .links a{color:var(--qa-mist);font-size:14px;font-weight:500}
 .nav.qa-frame .links a:hover{color:#fff}
 .nav.qa-frame .cta{background:var(--qa-v4);color:#04201C;padding:8px 15px;border-radius:4px;font-weight:600;font-size:13.5px;line-height:1.4}
