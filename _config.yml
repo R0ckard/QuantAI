@@ -1,0 +1,34 @@
+# GitHub Pages builds this site with Jekyll. Two jobs here, nothing else:
+#
+# 1. Keep the local report pipeline (tools/) and the worker's source (worker/)
+#    off the public site. They were served as plain pages before, with only
+#    robots.txt asking search engines to skip them (Dave, 2 Jan 2027). The
+#    rest of the list is Jekyll's own default, kept so it still applies.
+# 2. Give the Markdown pages in the five demonstration projects the site's
+#    current look (_layouts/demo.html) instead of Jekyll's default theme.
+#    Their HTML pages are styled on their own and aren't touched by this.
+exclude:
+  - tools/
+  - worker/
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+
+defaults:
+  - scope: { path: "01_brightpath-ai-operating-system" }
+    values: { layout: demo, project: "BrightPath AI operating system", project_home: "/01_brightpath-ai-operating-system/" }
+  - scope: { path: "02_futurehire-recruitment-ai" }
+    values: { layout: demo, project: "FutureHire recruitment AI", project_home: "/02_futurehire-recruitment-ai/" }
+  - scope: { path: "03_northstar-meeting-intelligence" }
+    values: { layout: demo, project: "NorthStar meeting intelligence", project_home: "/03_northstar-meeting-intelligence/" }
+  - scope: { path: "04_elevate-accounting-client-onboarding" }
+    values: { layout: demo, project: "Elevate client onboarding", project_home: "/04_elevate-accounting-client-onboarding/" }
+  - scope: { path: "05_vertex-engineering-ai-operating-model" }
+    values: { layout: demo, project: "Vertex AI operating model", project_home: "/05_vertex-engineering-ai-operating-model/" }
