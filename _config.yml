@@ -7,7 +7,10 @@
 #    retired founding offer) and CLAUDE.md are kept off for the same reason.
 #    "/docs/" names the top-level folder only, so each demonstration project's
 #    own docs/ folder is still published. The rest of the list is Jekyll's own
-#    default, kept so it still applies.
+#    default, kept so it still applies. The repo's README, the shared/
+#    fragments (copied into pages by `npm run shared`, never loaded by a
+#    page), the image credits note and check/package.json (only for the
+#    tests) are internal too (Alan's re-check, 2 Jan 2027).
 # 2. Give the Markdown pages in the five demonstration projects the site's
 #    current look (_layouts/demo.html) instead of Jekyll's default theme.
 #    Their HTML pages are styled on their own and aren't touched by this.
@@ -16,6 +19,10 @@ exclude:
   - worker/
   - /docs/
   - CLAUDE.md
+  - /README.md
+  - shared/
+  - assets/img/CREDITS.md
+  - check/package.json
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/
@@ -26,6 +33,14 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+
+# GitHub Pages renders a Markdown file without front matter as a page, and by
+# default also publishes the raw .md beside it. These two settings publish
+# only the rendered page.
+optional_front_matter:
+  remove_originals: true
+readme_index:
+  remove_originals: true
 
 defaults:
   - scope: { path: "01_brightpath-ai-operating-system" }
