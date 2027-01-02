@@ -74,6 +74,17 @@ in this repo.** It is a module in the GTM engine at
   set in each page's HTML). Competitor research Dave
   mentioned wasn't found on the Mac; ask where it is.
 
+- **Site chat (22 Dec 2026, branch `claude/site-chat`, not pushed, worker not deployed):** Dave wanted a
+  chatbot that turns visitors into audit leads without Dify's hosting. It's a small panel
+  (`assets/chat.js`, `assets/chat.css`) on the homepage and the four sector pages, talking to three new
+  worker routes in `worker/src/chat.js` (`POST /api/chat`, `POST /api/chat/lead`, `GET /api/chats`).
+  Claude Opus 5.6 at low effort with server-side refusal fallbacks; one next step per reply (call, check
+  with sector, details form, or none). Transcripts in KV for 90 days, leads in KV and emailed to Dave;
+  the GTM engine has no chat intake yet. Privacy policy updated to 1.2. Script, rules, the three test
+  conversations and the go-live order are in `docs/chatbot.md`. 17 tests in `worker/test/chat.test.js`
+  run without the SDK. The live model test (`worker/scripts/try-chat.mjs`) hasn't been run: it costs a
+  few cents a visitor and needs Dave's key. Deploy the worker before pushing the site.
+
 - **Copy rewrite and tiered pricing (21 Nov 2026, branch `copy-rewrite-and-tiered-pricing`, not pushed):**
   Dave's copy workbook (`~/Downloads/QuantAI_Website_Copy_Editing_Workbook.docx`) applied to the
   homepage, and the same direction (sell the benefit, less detail, less "me doing everything")

@@ -1,6 +1,6 @@
 # The Admin Load Check · Cloudflare Worker
 # Secrets are NOT here. Set them with `npx wrangler secret put <NAME>`:
-#   ANTHROPIC_API_KEY   the two adaptive follow up questions
+#   ANTHROPIC_API_KEY   the two adaptive follow up questions, and the site chat's replies
 #   RESEND_API_KEY      confirmation email to them, alert email to Dave
 #   TURNSTILE_SECRET    spam check on submit (site key goes in check/config.js)
 #   PULL_TOKEN          long random string the local CLI sends as a bearer token
@@ -22,6 +22,10 @@ ALERT_TO = "dave@quantai.com.au"
 # Where each submission is also passed on, to become a deal on the pipeline board.
 # Without this or the ENGINE_TOKEN secret the worker carries on exactly as before.
 ENGINE_URL = "https://gtm-engine-dave-s-projects16.vercel.app/api/intake/check"
+# Where leads left in the site chat go on the board. The GTM engine has no
+# route for them yet, so this stays commented out and chat leads are kept in
+# KV (lead:<id>) and emailed to ALERT_TO instead. Uses the same ENGINE_TOKEN.
+# ENGINE_CHAT_URL = "https://gtm-engine-dave-s-projects16.vercel.app/api/intake/chat"
 
 [[kv_namespaces]]
 binding = "SUBMISSIONS"
