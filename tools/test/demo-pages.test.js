@@ -71,3 +71,19 @@ test('on a phone the menu starts folded: nothing sets the links to show after th
   const outside = demo.replace(/@media\(min-width:981px\)\{[^\n]*\}\}/g, '');
   assert.ok(!/\.links\{display:flex/.test(outside), 'demo.css shows the links in a row only on a wide screen');
 });
+
+test('the tidy-up after Alan\'s re-check: no raw Markdown or build fragments, one logo, the same menu on the check', () => {
+  const config = read('_config.yml');
+  const exclude = config.slice(config.indexOf('exclude:'), config.indexOf('optional_front_matter:'));
+  for (const item of ['/README.md', 'shared/', 'assets/img/CREDITS.md', 'check/package.json']) {
+    assert.ok(exclude.includes(`  - ${item}\n`), item);
+  }
+  assert.match(config, /optional_front_matter:\n  remove_originals: true/);
+  assert.match(config, /readme_index:\n  remove_originals: true/);
+  for (const f of DEMOS.flatMap((d) => htmlIn(path.join(root, d)))) {
+    assert.ok(!fs.readFileSync(f, 'utf8').includes('<svg class="qa-logo"'), `${path.relative(root, f)} shows the logo once, in the site menu`);
+  }
+  const check = read('check/index.html');
+  const nav = check.match(/<nav class="links"[\s\S]*?<\/nav>/)[0];
+  assert.ok(nav.includes('href="/#how"') && nav.includes('href="/#price"'), 'the check menu matches the other pages');
+});
