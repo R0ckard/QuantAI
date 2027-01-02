@@ -3,13 +3,19 @@
 # 1. Keep the local report pipeline (tools/) and the worker's source (worker/)
 #    off the public site. They were served as plain pages before, with only
 #    robots.txt asking search engines to skip them (Dave, 2 Jan 2027). The
-#    rest of the list is Jekyll's own default, kept so it still applies.
+#    top-level docs/ folder (status notes and the archive, which holds the
+#    retired founding offer) and CLAUDE.md are kept off for the same reason.
+#    "/docs/" names the top-level folder only, so each demonstration project's
+#    own docs/ folder is still published. The rest of the list is Jekyll's own
+#    default, kept so it still applies.
 # 2. Give the Markdown pages in the five demonstration projects the site's
 #    current look (_layouts/demo.html) instead of Jekyll's default theme.
 #    Their HTML pages are styled on their own and aren't touched by this.
 exclude:
   - tools/
   - worker/
+  - /docs/
+  - CLAUDE.md
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/
