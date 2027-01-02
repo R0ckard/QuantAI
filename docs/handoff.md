@@ -23,6 +23,18 @@ in this repo.** It is a module in the GTM engine at
 
 ## What's done
 
+- **Alan's site fixes for the 5 Jan cold emails (2 Jan 2027, branch `claude/check-page-redesign`, one PR
+  for Dave to merge):** the check (`check/index.html`, `check/check.css`) now has the shared menu, a night
+  hero on its intro screen, the current footer and the tokens from `assets/sector.css`, with the progress bar
+  and counter under the menu. `?sector=` now picks the sector on a first visit too: `load()` used to return
+  before applying it when nothing was saved. The start-up logic moved to `check/resume.js`, tested in
+  `tools/test/check-sector-link.test.js`. `/how-it-works/` is on `assets/sector.css` with the shared menu and
+  footer (copy unchanged; its PDF still has the old look). The check landing page no longer lists aged care
+  and NDIS providers. A new `_config.yml` stops Jekyll publishing `tools/` and `worker/`, and gives the
+  demonstration projects' Markdown pages `_layouts/demo.html`; their HTML pages got the site menu and footer
+  (`assets/demo.css`), and the walkthroughs' slide controls are now `.slidenav`. `docs/` and `CLAUDE.md` are
+  still published, which Dave hasn't been asked about.
+
 - **Homepage QA, SEO and AEO, and a lead magnet template (22 Dec 2026, branch
   `claude/homepage-seo-lead-magnet`, made from `claude/project-thread-977y23`, not merged):**
   job 8 of Dave's sprint. Accessibility: small grey text on the homepage now meets

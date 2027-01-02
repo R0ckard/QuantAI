@@ -1,0 +1,57 @@
+/* The five demonstration projects (/01_... to /05_...).
+
+   1. Their Markdown pages use _layouts/demo.html, which loads sector.css and
+      this file: the rules under .demo-doc style what Markdown produces
+      (tables, code, quotes) in the privacy page's reading column.
+   2. Their own HTML pages (case studies, walkthroughs, dashboards, diagrams)
+      keep their own styles and get the site menu and footer added, under
+      .qa-frame. Those pages don't load sector.css, so everything the menu and
+      footer need is set here, scoped tightly enough to beat each page's own
+      rules for .wrap, a, button, header and footer. */
+
+/* 1. Markdown pages */
+.demo-doc .kick a{color:inherit}
+.demo-doc .demo-note{font-size:14px;color:var(--graphite);margin:0 0 30px;padding:10px 14px;border-left:2px solid var(--brass);background:#fff}
+.demo-doc h1{margin-top:0}
+.demo-doc h3{font:600 clamp(18px,1.5vw,21px)/1.3 var(--qa-display);color:var(--ink);margin:30px 0 10px}
+.demo-doc h4{font:500 12.5px/1.4 var(--qa-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--viridian);margin:26px 0 8px}
+.demo-doc ol{padding-left:22px;margin:0 0 12px}
+.demo-doc ol li{color:var(--slate);font-size:16.5px;margin-bottom:10px}
+.demo-doc li p{margin:0 0 6px}
+.demo-doc strong{color:var(--ink)}
+.demo-doc hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+.demo-doc blockquote{margin:18px 0;padding:4px 0 4px 16px;border-left:2px solid var(--viridian400)}
+.demo-doc code{font:400 .9em/1.4 var(--qa-mono);background:#fff;border:1px solid var(--line);border-radius:2px;padding:1px 5px}
+.demo-doc pre{background:var(--ink);color:#E9EEF4;border-radius:4px;padding:16px 18px;overflow-x:auto;font:400 13.5px/1.6 var(--qa-mono)}
+.demo-doc pre code{background:none;border:0;padding:0;color:inherit}
+.demo-doc table{width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:15px;background:#fff;border:1px solid var(--rule);display:block;overflow-x:auto}
+.demo-doc th,.demo-doc td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--slate)}
+.demo-doc th{font:500 11.5px/1.4 var(--qa-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper)}
+.demo-doc img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+
+/* 2. The site menu and footer on the projects' own HTML pages */
+.qa-frame{
+  --qa-night:#08101A;--qa-mist:#C7D0DC;--qa-v4:#2E9C8E;--qa-v3:#4FD1BE;--qa-hair:rgba(255,255,255,.1);--qa-pad:max(5vw,20px);
+  font-family:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;text-align:left;
+}
+.qa-frame *,.qa-frame *::before,.qa-frame *::after{box-sizing:border-box}
+.nav.qa-frame{position:sticky;top:0;z-index:100;background:rgba(8,16,26,.96);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--qa-hair);margin:0;padding:0;border-radius:0;box-shadow:none}
+.nav.qa-frame .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:calc(1240px + 2 * var(--qa-pad));margin:0 auto;padding:0 var(--qa-pad)}
+.nav.qa-frame a{text-decoration:none;border:0;background:none}
+.nav.qa-frame .logo{height:21px;width:auto;display:block}
+.nav.qa-frame .links{display:flex;gap:24px;align-items:center}
+.nav.qa-frame .links a{color:var(--qa-mist);font-size:14px;font-weight:500}
+.nav.qa-frame .links a:hover{color:#fff}
+.nav.qa-frame .cta{background:var(--qa-v4);color:#04201C;padding:8px 15px;border-radius:4px;font-weight:600;font-size:13.5px;line-height:1.4}
+.nav.qa-frame .cta:hover{background:var(--qa-v3)}
+.nav.qa-frame button{border-radius:0;box-shadow:none}
+.nav.qa-frame .droplist{background:rgba(8,16,26,.96)}
+@media(max-width:980px){.nav.qa-frame .links{background:rgba(8,16,26,.97)}.nav.qa-frame .links a{font-size:16px;color:#eaf0fa}}
+@media(max-width:720px){.nav.qa-frame .logo{height:17px}}
+@media(max-width:980px){.nav.qa-frame .cta{margin-left:auto}}
+.qa-frame-foot{background:var(--qa-night);color:#8FA0B4;font-size:13.5px;line-height:1.8;padding:30px 0 44px;border-top:1px solid var(--qa-hair);margin:0}
+.qa-frame-foot .wrap{max-width:calc(1240px + 2 * var(--qa-pad));margin:0 auto;padding:0 var(--qa-pad)}
+.qa-frame-foot a{color:var(--qa-mist);text-decoration:none}
+.qa-frame-foot a:hover{text-decoration:underline}
+.qa-frame-foot .brand{color:var(--qa-mist);font-weight:600;font-size:inherit;letter-spacing:normal;text-transform:none}
+@media print{.qa-frame,.qa-frame-foot{display:none}}
