@@ -19,11 +19,15 @@ function htmlIn(dir) {
   });
 }
 
-test('Jekyll leaves tools/ and worker/ out of the published site', () => {
+test('Jekyll leaves tools/, worker/, docs/ and CLAUDE.md out of the published site', () => {
   const config = read('_config.yml');
   const exclude = config.slice(config.indexOf('exclude:'), config.indexOf('defaults:'));
   assert.match(exclude, /^\s+- tools\/$/m);
   assert.match(exclude, /^\s+- worker\/$/m);
+  // The internal notes too: docs/ holds status notes and the archive with the
+  // retired founding offer. The leading slash keeps the demos' own docs/ published.
+  assert.match(exclude, /^\s+- \/docs\/$/m);
+  assert.match(exclude, /^\s+- CLAUDE\.md$/m);
   assert.match(exclude, /^\s+- node_modules\/$/m, 'Jekyll\'s own default excludes are kept');
 });
 
